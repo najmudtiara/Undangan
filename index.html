@@ -88,6 +88,8 @@ a{color:inherit}
 #home .eyebrow{color:var(--gold-2);text-shadow:0 1px 12px rgba(43,15,21,.9)}
 #home .names{font-size:clamp(46px,14vw,66px);text-shadow:0 2px 20px rgba(43,15,21,.75)}
 .hero-date{font:400 19px/1.5 var(--display);letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 14px rgba(43,15,21,.9)}
+#home .cd{width:100%;max-width:340px;margin:0 auto}
+#home .cd div{background:rgba(43,15,21,.58);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .cd1{display:inline-flex;align-items:baseline;gap:12px;padding:12px 26px;border:1px solid rgba(230,205,152,.55);background:rgba(43,15,21,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .cd1 b{font:400 38px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--gold-2)}
 .cd1 span{font-size:12px;letter-spacing:.28em;text-transform:uppercase}
@@ -322,7 +324,12 @@ html:not(.js) .orn i{transform:none}
 <p class="hero-date rv rv-up" style="--d:.4s">Sabtu, 26 Desember 2026</p>
 </div>
 <div class="hero-bot">
-<div class="cd1 rv rv-up" style="--d:.5s" id="cd" aria-label="Hitung mundur menuju hari pernikahan"><b id="cdD">20</b><span id="cdL">Hari Lagi</span></div>
+<div class="cd rv rv-up" style="--d:.5s" id="cd" aria-label="Hitung mundur menuju hari pernikahan">
+<div><b id="cdD">00</b><span>Hari</span></div>
+<div><b id="cdH">00</b><span>Jam</span></div>
+<div><b id="cdM">00</b><span>Menit</span></div>
+<div><b id="cdS">00</b><span>Detik</span></div>
+</div>
 <div class="scroll-hint rv" style="--d:.7s"> <span>Scroll</span> <svg class="ico chev" viewBox="0 0 24 24" style="width:22px;height:22px;color:var(--gold-2)" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg> </div>
 </div>
 </div>
@@ -544,15 +551,16 @@ html:not(.js) .orn i{transform:none}
 
   /* hitung mundur */
   var target=new Date(CFG.eventDate).getTime();
-  var cdD=document.getElementById("cdD"),cdL=document.getElementById("cdL");
+  var el={d:document.getElementById("cdD"),h:document.getElementById("cdH"),m:document.getElementById("cdM"),s:document.getElementById("cdS")};
+function p2(n){return n<10?"0"+n:""+n}
 function tick(){
-var wib=7*36e5,day=864e5;
-var d=Math.floor((target+wib)/day)-Math.floor((Date.now()+wib)/day);
-if(d>0){cdD.textContent=d;cdL.textContent="Hari Lagi"}
-else if(d===0){cdD.textContent="Hari Ini";cdL.textContent="Hari Bahagia"}
-else{cdD.textContent="Terima Kasih";cdL.textContent="Atas Doa Restunya"}
+var sec=Math.floor(Math.max(0,target-Date.now())/1000);
+el.d.textContent=p2(Math.floor(sec/86400));
+el.h.textContent=p2(Math.floor(sec%86400/3600));
+el.m.textContent=p2(Math.floor(sec%3600/60));
+el.s.textContent=p2(sec%60);
 }
-tick();setInterval(tick,60000);
+tick();setInterval(tick,1000);
 
   /* kelopak jatuh (ringan, hanya jalan saat terlihat) */
   var pet=document.getElementById("petals");
