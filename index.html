@@ -51,6 +51,13 @@ a{color:inherit}
 .light .names,.light2 .names{color:var(--olive)}
 .lead{max-width:44ch;margin-inline:auto;font-weight:300;opacity:.92}
 
+
+/* foto berbingkai lengkung, satu bahasa desain dengan bagian mempelai; foto dan teks tidak saling menimpa */
+.arch{position:relative;width:min(300px,78vw);aspect-ratio:3/4;margin:0 auto;padding:7px;border:1px solid var(--gold);border-radius:999px 999px 12px 12px;background:transparent}
+.arch img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 60%;border-radius:999px 999px 6px 6px}
+.arch.sm{width:min(250px,70vw)}
+@media (min-width:760px){.arch{width:min(340px,70vw)}.arch.sm{width:min(290px,70vw)}}
+
 /* ornament */
 .orn{display:flex;align-items:center;justify-content:center;gap:12px;margin-block:18px;color:var(--gold)}
 .orn i{display:block;height:1px;width:64px;background:currentColor;transform:scaleX(0);transition:transform 1.2s var(--ease) .2s}
@@ -141,7 +148,7 @@ html:not(.js) .orn i{transform:none}
 
 /* countdown */
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:380px;margin:34px auto 0}
-.cd div{padding:14px 4px 10px;border:1px solid rgba(230,205,152,.4);background:rgba(43,15,21,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.cd div{padding:14px 4px 10px;border:1px solid rgba(230,205,152,.4);background:rgba(230,205,152,.06)}
 .cd b{display:block;font:400 30px/1.1 var(--display);font-variant-numeric:tabular-nums;color:var(--gold-2)}
 .cd span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
 .scroll-hint{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;letter-spacing:.35em;text-transform:uppercase;opacity:.85}
@@ -166,7 +173,7 @@ html:not(.js) .orn i{transform:none}
 .amp .ico{width:60px;height:60px}
 
 /* acara */
-.card{position:relative;margin:36px auto 0;padding:40px 24px 34px;border:1px solid rgba(230,205,152,.5);background:rgba(43,15,21,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);max-width:440px}
+.card{position:relative;margin:36px auto 0;padding:40px 24px 34px;border:1px solid rgba(230,205,152,.5);background:rgba(230,205,152,.05);max-width:440px}
 .card h3{font:400 30px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;margin-block:8px 22px}
 .rows{display:grid;gap:18px;text-align:left}
 .row{display:flex;gap:16px;align-items:flex-start}
@@ -191,7 +198,7 @@ html:not(.js) .orn i{transform:none}
 
 /* gift */
 .wallets{display:grid;gap:18px;margin:38px auto 0;max-width:420px}
-.wallet{padding:26px 22px;border:1px solid rgba(230,205,152,.5);background:rgba(43,15,21,.5);text-align:center}
+.wallet{padding:26px 22px;border:1px solid rgba(230,205,152,.5);background:rgba(230,205,152,.05);text-align:center}
 .wallet .tag{display:inline-block;padding:4px 16px;border-radius:999px;background:var(--gold);color:var(--ink);font:500 12px/1.6 var(--body);letter-spacing:.3em}
 .wallet .num{margin-top:14px;font:400 26px/1.2 var(--display);letter-spacing:.1em;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
 .wallet .an{font-size:14px;font-weight:300;margin:4px 0 16px;opacity:.9}
@@ -255,13 +262,12 @@ html:not(.js) .orn i{transform:none}
 <div id="toast" role="status" aria-live="polite"></div>
 
 <!-- ======== HERO ======== -->
-<section class="sec dark" id="home" style="padding-block:96px 80px">
-  <div class="bg" data-par="0.12"><img src="photo-1.jpg" alt="Tiara dan Nazaruddin" decoding="async"></div>
-  <div class="shade"></div>
+<section class="sec dark" id="home" style="padding-block:72px 80px">
   <div class="petals" id="petals" aria-hidden="true"></div>
   <div class="wrap center">
     <p class="eyebrow rv rv-up">The Wedding Of</p>
-    <h2 class="names rv rv-zoom" style="--d:.15s;margin-top:14px">Tiara <span style="font-size:.6em">&amp;</span> Nazaruddin</h2>
+    <figure class="arch rv rv-zoom" style="--d:.1s;margin-top:24px"><img src="photo-1.jpg" alt="Tiara dan Nazaruddin" decoding="async"></figure>
+<h2 class="names rv rv-zoom" style="--d:.15s;margin-top:30px">Tiara <span style="font-size:.6em">&amp;</span> Nazaruddin</h2>
     <div class="orn rv" style="--d:.3s"><i></i><b></b><i></i></div>
     <p class="rv rv-up" style="--d:.4s;font:400 20px/1.5 var(--display);letter-spacing:.14em;text-transform:uppercase">Sabtu, 26 Desember 2026</p>
     <div class="cd rv rv-up" style="--d:.5s" id="cd" aria-label="Hitung mundur menuju hari pernikahan">
@@ -317,13 +323,12 @@ html:not(.js) .orn i{transform:none}
 
 <!-- ======== ACARA ======== -->
 <section class="sec dark" id="acara">
-  <div class="bg" data-par="0.1"><img src="photo-3.jpg" alt="" loading="lazy" decoding="async"></div>
-  <div class="shade"></div>
   <div class="wrap center">
     <p class="eyebrow rv rv-up">Anda Diundang Disini</p>
     <h2 class="h-display rv rv-up" style="--d:.1s;margin-top:10px">Hari Pernikahan</h2>
     <div class="orn rv" style="--d:.2s"><i></i><b></b><i></i></div>
-    <div class="card rv rv-up" style="--d:.2s">
+    <figure class="arch sm rv rv-zoom" style="--d:.15s;margin-top:34px"><img src="photo-3.jpg" alt="Tiara dan Nazaruddin" loading="lazy" decoding="async"></figure>
+<div class="card rv rv-up" style="--d:.2s;margin-top:34px">
       <svg class="ico heart" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S8 30 8 19a8 8 0 0116-2 8 8 0 0116 2c0 11-16 21-16 21z"/></svg>
       <h3>Akad &amp; Resepsi</h3>
       <div class="rows">
@@ -392,7 +397,7 @@ html:not(.js) .orn i{transform:none}
 </section>
 
 <!-- ======== HADIAH ======== -->
-<section class="sec dark" id="hadiah" style="background:var(--ink-2)">
+<section class="sec dark" id="hadiah">
   <div class="wrap center">
     <svg class="ico gift rv rv-zoom" viewBox="0 0 48 48" aria-hidden="true" style="width:54px;height:54px"><g class="lid"><rect x="6" y="15" width="36" height="8" rx="1.5"/><path d="M24 15c-3-8-12-8-11-3s8 3 11 3zM24 15c3-8 12-8 11-3s-8 3-11 3z"/></g><path d="M9 23v17h30V23M24 15v25"/></svg>
     <h2 class="h-display rv rv-up" style="--d:.1s;margin-top:14px">Kirim Hadiah</h2>
@@ -436,11 +441,10 @@ html:not(.js) .orn i{transform:none}
 </section>
 
 <!-- ======== PENUTUP ======== -->
-<section class="sec dark close" id="penutup" style="padding-block:96px 120px">
-  <div class="bg" data-par="0.1"><img src="photo-2.jpg" alt="" loading="lazy" decoding="async"></div>
-  <div class="shade" style="background:linear-gradient(180deg,rgba(43,15,21,.82),rgba(43,15,21,.6) 50%,rgba(43,15,21,.92))"></div>
+<section class="sec dark close" id="penutup" style="padding-block:80px 120px">
   <div class="wrap center">
-    <p class="lead rv rv-up">Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami.</p>
+    <figure class="arch rv rv-zoom"><img src="photo-2.jpg" alt="Tiara dan Nazaruddin" loading="lazy" decoding="async"></figure>
+<p class="lead rv rv-up" style="margin-top:34px">Merupakan suatu kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami.</p>
     <div class="orn rv" style="--d:.1s"><i></i><b></b><i></i></div>
     <p class="eyebrow rv rv-up" style="--d:.15s">Kami Yang Berbahagia</p>
     <h2 class="names rv rv-zoom" style="--d:.25s;margin-top:12px">Tiara <span style="font-size:.6em">&amp;</span> Nazaruddin</h2>
