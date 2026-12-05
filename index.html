@@ -167,6 +167,16 @@ html:not(.js) .orn i{transform:none}
 .light .btn.ghost,.light2 .btn.ghost{color:var(--olive)}
 .light .btn:not(.ghost),.light2 .btn:not(.ghost){background:var(--olive);border-color:var(--olive);color:var(--sand)}
 .btn .ico{width:20px;height:20px;color:inherit}
+/* foto acara: tepi memudar halus + glow blur di belakang */
+.fade-photo{position:relative;width:min(340px,88vw);aspect-ratio:4/5;margin:34px auto 0;isolation:isolate}
+.fade-photo::before{content:"";position:absolute;inset:-6% -10%;z-index:-1;background:var(--fp) center/cover no-repeat;filter:blur(34px) saturate(1.15);opacity:.55;transform:translateZ(0)}
+.fade-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 60%,transparent 100%),linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 60%,transparent 100%),linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);
+  mask-composite:intersect}
+@media (min-width:760px){.fade-photo{width:min(380px,70vw)}}
+
 .open-btn{margin-top:28px;animation:glow 2.6s ease-in-out infinite}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(230,205,152,.5)}50%{box-shadow:0 0 0 14px rgba(230,205,152,0)}}
 
@@ -200,8 +210,8 @@ html:not(.js) .orn i{transform:none}
 /* mempelai */
 .couple{display:grid;gap:34px;margin-top:40px}
 .person{display:flex;flex-direction:column;align-items:center;gap:6px}
-.portrait{position:relative;width:min(300px,80vw);aspect-ratio:3/4;margin:0 0 24px;border:0;padding:0;background:none;border-radius:20px;box-shadow:0 22px 44px -22px rgba(43,15,21,.6)}
-.portrait .inner{width:100%;height:100%;border-radius:20px;background:#2b0f15;overflow:hidden}
+.portrait{position:relative;width:min(210px,58vw);aspect-ratio:3/4;margin:0 0 20px;border:0;padding:0;background:none;border-radius:18px;box-shadow:0 22px 44px -22px rgba(43,15,21,.6)}
+.portrait .inner{width:100%;height:100%;border-radius:18px;background:#2b0f15;overflow:hidden}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
 .portrait .mono{font:400 84px/1 var(--script);color:var(--gold-2)}
 .person h3{font:400 clamp(28px,8vw,34px)/1.2 var(--script);color:var(--olive);font-size:clamp(38px,11vw,48px)}
@@ -383,7 +393,7 @@ html:not(.js) .orn i{transform:none}
     <p class="eyebrow rv rv-up">Anda Diundang Disini</p>
     <h2 class="h-display rv rv-up" style="--d:.1s;margin-top:10px">Hari Pernikahan</h2>
     <div class="orn rv" style="--d:.2s"><i></i><b></b><i></i></div>
-    <figure class="arch sm rv rv-zoom" style="--d:.15s;margin-top:34px"><img src="photo-3.jpg" alt="Tiara dan Nazaruddin" loading="lazy" decoding="async"></figure>
+    <figure class="fade-photo rv rv-zoom" style="--d:.15s;--fp:url(photo-3.jpg)"><img src="photo-3.jpg" alt="Tiara dan Nazaruddin" loading="lazy" decoding="async"></figure>
 <div class="card rv rv-up" style="--d:.2s;margin-top:34px">
       <svg class="ico heart" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40S8 30 8 19a8 8 0 0116-2 8 8 0 0116 2c0 11-16 21-16 21z"/></svg>
       <h3>Akad &amp; Resepsi</h3>
@@ -394,7 +404,7 @@ html:not(.js) .orn i{transform:none}
         </div>
         <div class="row">
           <svg class="ico clock" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path class="hand" d="M24 24V12"/><path class="hand2" d="M24 24l8 0" stroke-opacity=".0"/></svg>
-          <div><b>Waktu</b><span>07:00 WIB sampai selesai</span></div>
+          <div><b>Waktu</b><span>08:00 WIB - Selesai</span></div>
         </div>
         <div class="row">
           <svg class="ico pin" viewBox="0 0 48 48" aria-hidden="true"><ellipse class="shadow" cx="24" cy="42" rx="8" ry="2.4"/><g class="drop"><path d="M24 38S11 26 11 17a13 13 0 0126 0c0 9-13 21-13 21z"/><circle cx="24" cy="17" r="4.5"/></g></svg>
@@ -403,9 +413,10 @@ html:not(.js) .orn i{transform:none}
       </div>
       <div class="cta">
         <a class="btn ghost" href="https://maps.google.com/?q=-6.522314,107.531120" target="_blank" rel="noopener">Buka Google Maps</a>
-        <a class="btn" id="rsvpBtn" href="#">Konfirmasi Kehadiran</a>
-        <p class="mail-note">Konfirmasi dikirim ke email <b id="mailText">tazfasyarif9@gmail.com</b></p>
-        <button class="linkbtn" type="button" data-copy="tazfasyarif9@gmail.com" data-msg="Email disalin">Salin email</button>
+        <button class="btn" id="calBtn" type="button">
+          <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="34" height="31" rx="3"/><path d="M7 20h34M16 6v8M32 6v8M24 26v10M19 31h10"/></svg>
+          Simpan ke Kalender
+        </button>
       </div>
     </div>
   </div>
@@ -519,7 +530,7 @@ html:not(.js) .orn i{transform:none}
 (function(){
   /* ====== DATA YANG BISA DIGANTI ====== */
   var CFG={
-    eventDate:"2026-12-26T07:00:00+07:00",
+    eventDate:"2026-12-26T08:00:00+07:00",
     email:"tazfasyarif9@gmail.com",
     wa:"6283816247896",
     couple:"Tiara & Nazaruddin"
@@ -538,9 +549,49 @@ html:not(.js) .orn i{transform:none}
   document.getElementById("guestName").textContent=guest;
 
   /* link RSVP email + WhatsApp */
-  var sub=encodeURIComponent("Konfirmasi Kehadiran - "+guest);
-  var body=encodeURIComponent("Assalamualaikum, saya "+guest+" mengonfirmasi kehadiran di pernikahan "+CFG.couple+" pada Sabtu, 26 Desember 2026.");
-  document.getElementById("rsvpBtn").href="mailto:"+CFG.email+"?subject="+sub+"&body="+body;
+  /* simpan ke kalender: iPhone/Mac buka file .ics, selain itu buka Google Calendar */
+  var EV={
+    title:"Pernikahan "+CFG.couple,
+    startUTC:"20261226T010000Z",   /* 08:00 WIB */
+    endUTC:"20261226T050000Z",     /* perkiraan selesai 12:00 WIB */
+    place:"Cirangkong, Kab. Purwakarta",
+    map:"https://maps.google.com/?q=-6.522314,107.531120",
+    note:"Akad & Resepsi pernikahan "+CFG.couple+". Mulai 08:00 WIB sampai selesai."
+  };
+  function icsEsc(s){return String(s).replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;")}
+  function buildICS(){
+    return [
+      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Undangan//ID","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      "UID:undangan-20261226-"+Math.abs(CFG.couple.length*7919)+"@nazartiara.github.io",
+      "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""),
+      "DTSTART:"+EV.startUTC,"DTEND:"+EV.endUTC,
+      "SUMMARY:"+icsEsc(EV.title),
+      "LOCATION:"+icsEsc(EV.place),
+      "DESCRIPTION:"+icsEsc(EV.note+"\nPeta: "+EV.map),
+      "URL:"+EV.map,
+      "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Besok pernikahan "+icsEsc(CFG.couple),"END:VALARM",
+      "BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:2 jam lagi pernikahan "+icsEsc(CFG.couple),"END:VALARM",
+      "END:VEVENT","END:VCALENDAR"
+    ].join("\r\n");
+  }
+  function googleCalUrl(){
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE"
+      +"&text="+encodeURIComponent(EV.title)
+      +"&dates="+EV.startUTC+"/"+EV.endUTC
+      +"&details="+encodeURIComponent(EV.note+"\nPeta: "+EV.map)
+      +"&location="+encodeURIComponent(EV.place);
+  }
+  var isApple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)||/Macintosh/.test(navigator.userAgent);
+  var calBtn=document.getElementById("calBtn");
+  if(calBtn) calBtn.addEventListener("click",function(){
+    if(isApple){
+      window.location.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(buildICS());
+    }else{
+      var w=window.open(googleCalUrl(),"_blank","noopener");
+      if(!w) window.location.href=googleCalUrl();
+    }
+  });
   document.getElementById("waConfirm").href="https://wa.me/"+CFG.wa+"?text="+encodeURIComponent("Assalamualaikum, saya "+guest+" ingin konfirmasi transfer/kado untuk pernikahan "+CFG.couple+".");
   var dN=document.getElementById("dName"),dM=document.getElementById("dMsg"),dA=document.getElementById("waDoa");
   function doaLink(){
