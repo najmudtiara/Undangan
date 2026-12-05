@@ -155,7 +155,7 @@ html:not(.js) .orn i{transform:none}
 .person{display:flex;flex-direction:column;align-items:center;gap:6px}
 .portrait{position:relative;width:min(230px,62vw);aspect-ratio:3/4;margin:0 0 14px;border-radius:50% 50% 8px 8px / 38% 38% 8px 8px;overflow:hidden;border:1px solid var(--gold);padding:7px;background:var(--sand)}
 .portrait .inner{width:100%;height:100%;border-radius:inherit;background:linear-gradient(160deg,#5e1621,#2b0f15);display:grid;place-items:center;overflow:hidden}
-.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
 .portrait .mono{font:400 84px/1 var(--script);color:var(--gold-2)}
 .person h3{font:400 clamp(28px,8vw,34px)/1.2 var(--script);color:var(--olive);font-size:clamp(38px,11vw,48px)}
 .person p{font-size:15px;font-weight:300;max-width:30ch}
@@ -295,19 +295,19 @@ html:not(.js) .orn i{transform:none}
     <div class="orn rv" style="--d:.2s"><i></i><b></b><i></i></div>
     <div class="couple">
       <article class="person rv rv-l">
-        <!-- Ganti isi .inner dengan <img src="foto-mempelai-wanita.jpg" alt="Tiara Dewi Nurdianti"> kalau foto sudah ada -->
-        <figure class="portrait"><div class="inner"><span class="mono">T</span></div></figure>
-        <h3>Tiara Dewi Nurdianti</h3>
-        <p>Putri dari<br><strong>Bp. Jaja Nurdiansyah (Alm.)</strong><br>&amp; <strong>Ibu Kartini Saadah</strong></p>
+        <figure class="portrait"><div class="inner"><img src="foto-mempelai-pria.jpg" alt="Muhammad Nazaruddin" width="640" height="960" loading="lazy" decoding="async"></div></figure>
+        <h3>Muhammad Nazaruddin</h3>
+        <p>Putra dari<br><strong>Bp. Asep Nurhasyim</strong><br>&amp; <strong>Ibu Imas Siti Maesaroh</strong></p>
       </article>
+
       <div class="amp rv rv-zoom">
         <svg class="ico rings" viewBox="0 0 48 48" aria-hidden="true"><circle class="ra" cx="18" cy="29" r="11"/><circle class="rb" cx="30" cy="29" r="11"/><path class="gem" d="M24 8l3 4-3 4-3-4z"/></svg>
       </div>
+
       <article class="person rv rv-r">
-        <!-- Ganti isi .inner dengan <img src="foto-mempelai-pria.jpg" alt="Muhammad Nazaruddin"> kalau foto sudah ada -->
-        <figure class="portrait"><div class="inner"><span class="mono">N</span></div></figure>
-        <h3>Muhammad Nazaruddin</h3>
-        <p>Putra dari<br><strong>Bp. Asep Nurhasyim</strong><br>&amp; <strong>Ibu Imas Siti Maesaroh</strong></p>
+        <figure class="portrait"><div class="inner"><img src="foto-mempelai-wanita.jpg" alt="Tiara Dewi Nurdianti" width="640" height="960" loading="lazy" decoding="async"></div></figure>
+        <h3>Tiara Dewi Nurdianti</h3>
+        <p>Putri dari<br><strong>Bp. Jaja Nurdiansyah (Alm.)</strong><br>&amp; <strong>Ibu Kartini Saadah</strong></p>
       </article>
     </div>
   </div>
