@@ -369,6 +369,14 @@ html:not(.js) .orn i{transform:none}
 
 /* closing */
 .close .names{font-size:clamp(52px,16vw,74px)}
+.views{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));z-index:3;display:flex;align-items:center;gap:7px;padding:8px 14px 8px 12px;border:1px solid rgba(230,205,152,.32);border-radius:999px;background:rgba(43,15,21,.6);color:var(--gold-2);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:viewIn .6s var(--ease) both}
+.views[hidden]{display:none}
+.views svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.views b{font:400 16px/1 var(--display);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.views span{font-size:11px;letter-spacing:.05em;opacity:.8}
+#viewEnd{position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.views{animation:none}}
 .heartwrap{display:flex;justify-content:center;margin-top:10px}
 .heartwrap .ico{width:54px;height:54px}
 
@@ -760,6 +768,8 @@ html:not(.js) .orn i{transform:none}
     </div>
     <p class="rv rv-up" style="--d:.4s;margin-top:14px;font:400 17px/1.5 var(--display);letter-spacing:.14em;text-transform:uppercase">Sabtu, 26 Desember 2026</p>
   </div>
+  <div class="views" id="viewBox" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="viewNum">0</b><span>dilihat</span></div>
+  <i id="viewEnd" aria-hidden="true"></i>
 </section>
 
 <div id="lb" class="lb" role="dialog" aria-modal="true" aria-label="Galeri foto" aria-hidden="true">
@@ -1243,6 +1253,50 @@ tick();setInterval(tick,1000);
         if(ix===-1||(e.shiftKey&&ix===0)||(!e.shiftKey&&ix===f.length-1)){e.preventDefault();(e.shiftKey&&ix===0?f[f.length-1]:f[0]).focus()}
       }
     });
+  })();
+
+  /* --- penghitung tamu: bertambah 1 per perangkat, setelah tamu sampai di bagian penutup --- */
+  (function(){
+    var base=(CFG.firebaseUrl||"").replace(/\/+$/,"");
+    var box=document.getElementById("viewBox"),num=document.getElementById("viewNum"),end=document.getElementById("viewEnd");
+    if(!base||!box||!num||!end||!window.IntersectionObserver)return;
+    var KEY="undangan_viewed_v1",HOST="nazartiara.github.io",shown=-1,counted=false,dwell=null,poll=null;
+    function fmt(n){try{return n.toLocaleString("id-ID")}catch(e){return String(n)}}
+    function paint(n){
+      if(typeof n!=="number"||!isFinite(n)||n<0)return;
+      n=Math.floor(n);if(n===shown)return;
+      var from=shown<0?n:shown;shown=n;box.hidden=false;
+      if(reduce||from===n||Math.abs(n-from)>50){num.textContent=fmt(n);return}
+      var t0=performance.now();
+      (function step(t){var k=Math.min(1,(t-t0)/600);num.textContent=fmt(Math.round(from+(n-from)*k));if(k<1)requestAnimationFrame(step)})(t0);
+    }
+    function read(){
+      if(document.hidden)return;
+      fetch(base+"/views.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(v){paint(v===null?0:v)}).catch(function(){});
+    }
+    function startPoll(){if(poll)return;read();poll=setInterval(read,10000)}
+    function stopPoll(){clearInterval(poll);poll=null}
+    function canCount(){
+      if(location.hostname!==HOST)return false;
+      try{localStorage.setItem("__t","1");localStorage.removeItem("__t");return !localStorage.getItem(KEY)}catch(e){return false}
+    }
+    function count(){
+      if(counted)return;counted=true;
+      if(!canCount())return;
+      try{localStorage.setItem(KEY,String(Date.now()))}catch(e){return}
+      fetch(base+"/views.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({".sv":{increment:1}})})
+        .then(function(r){if(!r.ok)throw 0;return r.json()})
+        .then(function(v){paint(v)})
+        .catch(function(){try{localStorage.removeItem(KEY)}catch(e){}});
+    }
+    new IntersectionObserver(function(list){
+      list.forEach(function(e){
+        if(e.isIntersecting){
+          startPoll();
+          if(!counted&&gate.classList.contains("open")){clearTimeout(dwell);dwell=setTimeout(count,1500)}
+        }else{stopPoll();clearTimeout(dwell)}
+      });
+    }).observe(end);
   })();
 })();
 </script>
