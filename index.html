@@ -254,13 +254,59 @@ html:not(.js) .orn i{transform:none}
 .wallet .an{font-size:14px;font-weight:300;margin:4px 0 16px;opacity:.9}
 .wallet .btn{min-height:42px;padding:10px 22px;font-size:11px}
 
-/* doa */
-.form{display:grid;gap:14px;max-width:440px;margin:34px auto 0;text-align:left}
-.form label{font:500 11px/1.6 var(--body);letter-spacing:.26em;text-transform:uppercase;color:var(--olive)}
-.form input,.form textarea{width:100%;margin-top:6px;padding:13px 14px;border:1px solid rgba(122,31,44,.5);background:rgba(255,255,255,.55);color:var(--ink);font:400 16px/1.5 var(--body);border-radius:4px}
-.form textarea{min-height:120px;resize:vertical}
-.form .btn{justify-self:center;margin-top:6px}
-.form .hint{font-size:13px;font-weight:300;color:var(--muted);text-align:center}
+/* doa & ucapan (live) */
+.wish-form,.wall{max-width:480px;margin-inline:auto;text-align:left}
+.wish-form{display:grid;gap:16px;margin-top:30px}
+.fld label,.fld .lbl{display:block;margin-bottom:6px;font:500 11px/1.6 var(--body);letter-spacing:.26em;text-transform:uppercase;color:var(--olive)}
+.fld input,.fld textarea{width:100%;padding:14px 16px;border:1px solid rgba(122,31,44,.35);background:#fff;color:var(--ink);font:400 16px/1.5 var(--body);border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--olive);box-shadow:0 0 0 3px rgba(122,31,44,.14)}
+.fld textarea{min-height:128px;resize:vertical}
+.inp{position:relative}
+.inp .lockico{display:none;position:absolute;right:15px;top:50%;width:18px;height:18px;margin-top:-9px;fill:none;stroke:var(--olive);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inp.is-locked .lockico{display:block}
+.inp.is-locked input{padding-right:44px;background:#f3e6dc;border-style:dashed;cursor:default}
+.note{display:block;margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.note.count{text-align:right;margin-top:4px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 12px;border:1px solid rgba(122,31,44,.28);background:#fff;border-radius:999px;font:500 15px/1 var(--body);cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+.seg button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg button[data-v="1"]{color:#2e6b4a}
+.seg button[data-v="0"]{color:#a23b46}
+.seg button[aria-checked="true"][data-v="1"]{background:#e3f0e7;border-color:#2e6b4a;box-shadow:0 0 0 3px rgba(46,107,74,.14)}
+.seg button[aria-checked="true"][data-v="0"]{background:#f8e3e5;border-color:#a23b46;box-shadow:0 0 0 3px rgba(162,59,70,.14)}
+.err{min-height:1.3em;margin:0;font-size:13.5px;line-height:1.4;color:#a23b46;text-align:center}
+.wish-form .btn{width:100%}
+.wish-form .btn[disabled]{opacity:.6;cursor:progress}
+
+.wall{margin-top:44px}
+.wall-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wall-head h3{margin:0;font:400 24px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.livedot{display:none;align-items:center;gap:7px;font:500 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:#2e6b4a}
+.livedot.on{display:inline-flex}
+.livedot i{width:8px;height:8px;border-radius:50%;background:#2e9e5f;animation:livePulse 1.8s infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(46,158,95,.5)}70%{box-shadow:0 0 0 8px rgba(46,158,95,0)}100%{box-shadow:0 0 0 0 rgba(46,158,95,0)}}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.stats span{padding:7px 13px;border-radius:999px;background:rgba(122,31,44,.07);font:400 13px/1 var(--body);color:var(--ink)}
+.stats b{font-weight:600}
+.wall-list{max-height:560px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:6px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.wall-list::-webkit-scrollbar{width:5px}
+.wall-list::-webkit-scrollbar-thumb{background:var(--gold);border-radius:99px}
+.wish{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid rgba(122,31,44,.14)}
+.wish:last-child{border-bottom:0}
+.av{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:var(--gold-2);font:400 18px/1 var(--display);letter-spacing:.04em;box-shadow:inset 0 0 0 1px rgba(230,205,152,.55)}
+.wish-body{flex:1;min-width:0}
+.wish-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.wish-name{font:600 16px/1.3 var(--body);color:var(--ink);overflow-wrap:anywhere}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 9px;border-radius:999px;font:500 12px/1.5 var(--body)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.yes{background:#e3f0e7;color:#2e6b4a}
+.badge.no{background:#f8e3e5;color:#a23b46}
+.wish-time{display:block;margin-top:2px;font-size:12.5px;color:var(--muted)}
+.wish-text{margin:6px 0 0;font-size:15.5px;line-height:1.6;color:#3a2326;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall-empty{margin:0;padding:30px 8px;text-align:center;font-size:15px;color:var(--muted)}
+.wish.is-new{animation:wishIn .7s var(--ease)}
+@keyframes wishIn{from{opacity:0;transform:translateY(-10px);background:rgba(196,160,106,.28)}to{opacity:1;transform:none;background:transparent}}
+@media (prefers-reduced-motion:reduce){.wish.is-new,.livedot i{animation:none}}
 
 /* closing */
 .close .names{font-size:clamp(52px,16vw,74px)}
@@ -500,12 +546,48 @@ html:not(.js) .orn i{transform:none}
     <h2 class="h-display rv rv-up" style="--d:.1s;margin-top:12px">Doa &amp; Ucapan</h2>
     <div class="orn rv" style="--d:.2s"><i></i><b></b><i></i></div>
     <p class="lead rv rv-up" style="--d:.2s">Atas doa dan ucapan Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih.</p>
-    <form class="form rv rv-up" id="doaForm" style="--d:.3s" onsubmit="return false">
-      <div><label for="dName">Nama</label><input id="dName" type="text" autocomplete="name" placeholder="Nama Anda"></div>
-      <div><label for="dMsg">Ucapan &amp; Doa</label><textarea id="dMsg" placeholder="Tulis ucapan dan doa untuk kedua mempelai"></textarea></div>
-      <a class="btn" id="waDoa" href="#" target="_blank" rel="noopener">Kirim Lewat WhatsApp</a>
-      <p class="hint">Ucapan Anda terkirim langsung ke WhatsApp mempelai.</p>
+
+    <form class="wish-form rv rv-up" id="doaForm" style="--d:.3s" novalidate>
+      <div class="fld">
+        <label for="dName">Nama</label>
+        <div class="inp" id="dNameWrap">
+          <input id="dName" type="text" maxlength="40" autocomplete="name" placeholder="Tulis nama Anda">
+          <svg class="lockico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+        </div>
+        <small class="note" id="dNote"></small>
+      </div>
+      <div class="fld">
+        <label for="dMsg">Ucapan &amp; Doa</label>
+        <textarea id="dMsg" maxlength="300" placeholder="Tulis ucapan dan doa untuk kedua mempelai"></textarea>
+        <small class="note count" id="dCount">0/300</small>
+      </div>
+      <div class="fld">
+        <span class="lbl" id="dAttLbl">Konfirmasi Kehadiran</span>
+        <div class="seg" role="radiogroup" aria-labelledby="dAttLbl">
+          <button type="button" role="radio" aria-checked="false" data-v="1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>Hadir
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-v="0">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>Tidak Hadir
+          </button>
+        </div>
+      </div>
+      <p class="err" id="dErr" role="alert"></p>
+      <button class="btn" id="dSend" type="submit">Kirim Ucapan</button>
     </form>
+
+    <div class="wall rv rv-up" style="--d:.1s">
+      <div class="wall-head">
+        <h3>Ucapan &amp; Doa</h3>
+        <span class="livedot" id="liveDot"><i></i>Live</span>
+      </div>
+      <div class="stats" aria-label="Ringkasan kehadiran">
+        <span><b id="sHadir">0</b> Hadir</span>
+        <span><b id="sTidak">0</b> Tidak Hadir</span>
+        <span><b id="sTotal">0</b> Ucapan</span>
+      </div>
+      <div class="wall-list" id="wallList" aria-live="polite"><p class="wall-empty">Memuat ucapan...</p></div>
+    </div>
   </div>
 </section>
 
@@ -535,6 +617,7 @@ html:not(.js) .orn i{transform:none}
     eventDate:"2026-12-26T08:00:00+07:00",
     email:"tazfasyarif9@gmail.com",
     wa:"6283816247896",
+    firebaseUrl:"https://undangan-1c574-default-rtdb.asia-southeast1.firebasedatabase.app",   /* URL Firebase Realtime Database, contoh: https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app */
     couple:"Tiara & Nazaruddin"
   };
 
@@ -595,12 +678,159 @@ html:not(.js) .orn i{transform:none}
     }
   });
   document.getElementById("waConfirm").href="https://wa.me/"+CFG.wa+"?text="+encodeURIComponent("Assalamualaikum, saya "+guest+" ingin konfirmasi transfer/kado untuk pernikahan "+CFG.couple+".");
-  var dN=document.getElementById("dName"),dM=document.getElementById("dMsg"),dA=document.getElementById("waDoa");
-  function doaLink(){
-    var t="Assalamualaikum, saya "+(dN.value.trim()||guest)+".\n\n"+(dM.value.trim()||"Selamat menempuh hidup baru, semoga sakinah, mawaddah, warahmah.")+"\n\n(Ucapan untuk pernikahan "+CFG.couple+")";
-    dA.href="https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(t);
+  /* ====== DOA & UCAPAN LIVE ======
+     Data disimpan di Firebase Realtime Database lewat REST + streaming (tanpa library).
+     Isi CFG.firebaseUrl supaya ucapan tampil real-time di semua perangkat.
+     Kalau kosong, ucapan hanya tersimpan di perangkat ini (mode lokal). */
+  var WALL={base:(CFG.firebaseUrl||"").replace(/\/+$/,""),limit:100,cool:20000,key:"undangan_ucapan_v1"};
+  var isLive=!!WALL.base;
+  var wishes={},seen={},firstPaint=true,att=null,sending=false;
+  var dN=document.getElementById("dName"),dM=document.getElementById("dMsg"),dForm=document.getElementById("doaForm"),
+      dErr=document.getElementById("dErr"),dSend=document.getElementById("dSend"),dCount=document.getElementById("dCount"),
+      dNote=document.getElementById("dNote"),dWrap=document.getElementById("dNameWrap"),
+      wallList=document.getElementById("wallList"),liveDot=document.getElementById("liveDot"),
+      sHadir=document.getElementById("sHadir"),sTidak=document.getElementById("sTidak"),sTotal=document.getElementById("sTotal");
+
+  /* nama dari link undangan terisi otomatis dan terkunci; tamu tanpa link menulis nama sendiri */
+  var hasName=guest!=="Tamu Undangan";
+  if(hasName){
+    dN.value=guest;dN.readOnly=true;dN.removeAttribute("autocomplete");dWrap.classList.add("is-locked");
+    dNote.textContent="Nama terisi otomatis dari undangan Anda.";
+  }else{
+    dNote.textContent="Tulis nama Anda agar mempelai tahu siapa yang mengirim ucapan.";
   }
-  dN.addEventListener("input",doaLink);dM.addEventListener("input",doaLink);doaLink();
+
+  function clean(s,max,keepNl){
+    s=String(s==null?"":s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,"");
+    s=keepNl?s.replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n"):s.replace(/\s+/g," ");
+    return s.trim().slice(0,max);
+  }
+  var dtf=null;
+  try{dtf=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jakarta",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})}catch(e){}
+  function fmtTime(ts){
+    var d=new Date(ts);
+    if(dtf){var o={};dtf.formatToParts(d).forEach(function(x){o[x.type]=x.value});return o.day+"-"+o.month+"-"+o.year+" "+(o.hour==="24"?"00":o.hour)+":"+o.minute}
+    return p2(d.getDate())+"-"+p2(d.getMonth()+1)+"-"+d.getFullYear()+" "+p2(d.getHours())+":"+p2(d.getMinutes());
+  }
+  function initials(n){
+    var p=n.trim().split(/\s+/),a=Array.from(p[0]||"?")[0]||"?",b=p.length>1?(Array.from(p[p.length-1])[0]||""):"";
+    return (a+b).toUpperCase();
+  }
+  var AV=["#7a1f2c","#8a3b2e","#6a2540","#9b5a3a","#55202f"];
+  function avColor(n){var x=0;for(var i=0;i<n.length;i++)x=(x*31+n.charCodeAt(i))>>>0;return AV[x%AV.length]}
+
+  function setLive(on){liveDot.classList.toggle("on",!!on)}
+  function emptyMsg(t){wallList.textContent="";var p=document.createElement("p");p.className="wall-empty";p.textContent=t;wallList.appendChild(p)}
+
+  function render(){
+    var arr=[],hadir=0,tidak=0;
+    Object.keys(wishes).forEach(function(k){
+      var w=wishes[k];
+      if(!w||typeof w!=="object"||typeof w.nama!=="string"||typeof w.pesan!=="string")return;
+      arr.push({id:k,nama:clean(w.nama,40),pesan:clean(w.pesan,300,true),hadir:w.hadir===true,ts:+w.ts||0});
+    });
+    arr.sort(function(a,b){return b.ts-a.ts});
+    arr=arr.slice(0,WALL.limit);
+    arr.forEach(function(w){if(w.hadir)hadir++;else tidak++});
+    sHadir.textContent=hadir;sTidak.textContent=tidak;sTotal.textContent=arr.length;
+    if(!arr.length){emptyMsg("Belum ada ucapan. Jadilah yang pertama memberikan doa terbaik.");return}
+    var st=wallList.scrollTop,frag=document.createDocumentFragment();
+    arr.forEach(function(w){
+      var li=document.createElement("article");li.className="wish";
+      if(!firstPaint&&!seen[w.id])li.className+=" is-new";
+      seen[w.id]=1;
+      var av=document.createElement("div");av.className="av";av.setAttribute("aria-hidden","true");av.style.background=avColor(w.nama);av.textContent=initials(w.nama);
+      var bd=document.createElement("div");bd.className="wish-body";
+      var top=document.createElement("div");top.className="wish-top";
+      var nm=document.createElement("span");nm.className="wish-name";nm.textContent=w.nama;
+      var bg=document.createElement("span");bg.className="badge "+(w.hadir?"yes":"no");bg.textContent=w.hadir?"Hadir":"Tidak Hadir";
+      top.appendChild(nm);top.appendChild(bg);
+      var tm=document.createElement("time");tm.className="wish-time";tm.textContent=fmtTime(w.ts);
+      var tx=document.createElement("p");tx.className="wish-text";tx.textContent=w.pesan;
+      bd.appendChild(top);bd.appendChild(tm);bd.appendChild(tx);
+      li.appendChild(av);li.appendChild(bd);frag.appendChild(li);
+    });
+    wallList.textContent="";wallList.appendChild(frag);wallList.scrollTop=st;
+    firstPaint=false;
+  }
+
+  /* --- sumber data --- */
+  function wallUrl(){return WALL.base+"/ucapan.json?orderBy=%22ts%22&limitToLast="+WALL.limit}
+  function applyPut(path,data){
+    var seg=String(path||"/").split("/").filter(Boolean);
+    if(!seg.length){wishes={};if(data&&typeof data==="object")Object.keys(data).forEach(function(k){wishes[k]=data[k]});return}
+    if(seg.length===1){if(data===null)delete wishes[seg[0]];else wishes[seg[0]]=data;return}
+    var o=wishes[seg[0]];if(o&&typeof o==="object"){if(data===null)delete o[seg[1]];else o[seg[1]]=data}
+  }
+  function applyPatch(path,data){
+    if(String(path||"/")==="/"&&data&&typeof data==="object")Object.keys(data).forEach(function(k){if(data[k]===null)delete wishes[k];else wishes[k]=data[k]});
+  }
+  var pollTimer=null;
+  function pollOnce(){
+    return fetch(wallUrl()).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()}).then(function(d){
+      wishes={};if(d&&typeof d==="object")Object.keys(d).forEach(function(k){wishes[k]=d[k]});setLive(true);render();
+    }).catch(function(){setLive(false);if(firstPaint&&!Object.keys(wishes).length)emptyMsg("Ucapan belum bisa dimuat. Coba muat ulang halaman.")});
+  }
+  function startPoll(){if(pollTimer)return;pollOnce();pollTimer=setInterval(pollOnce,15000)}
+  function startStream(){
+    if(!window.EventSource)return startPoll();
+    var es,errs=0,got=false;
+    try{es=new EventSource(wallUrl())}catch(e){return startPoll()}
+    function handler(fn){return function(e){try{var m=JSON.parse(e.data);if(m){fn(m.path,m.data);got=true;errs=0;setLive(true);render()}}catch(_){}}}
+    es.addEventListener("put",handler(applyPut));
+    es.addEventListener("patch",handler(applyPatch));
+    es.addEventListener("cancel",function(){es.close();setLive(false);startPoll()});
+    es.addEventListener("auth_revoked",function(){es.close();setLive(false);startPoll()});
+    es.onerror=function(){setLive(false);errs++;if((!got&&errs>=3)||es.readyState===2){es.close();startPoll()}};
+  }
+  function readLocal(){try{return JSON.parse(localStorage.getItem(WALL.key)||"{}")||{}}catch(e){return {}}}
+  function startLocal(){
+    wishes=readLocal();render();
+    window.addEventListener("storage",function(e){if(e.key===WALL.key){wishes=readLocal();render()}});
+  }
+
+  function sendWish(payload){
+    if(isLive){
+      return fetch(WALL.base+"/ucapan.json",{method:"POST",body:JSON.stringify(payload)}).then(function(r){
+        if(!r.ok)throw new Error("http "+r.status);return r.json();
+      }).then(function(res){if(res&&res.name){wishes[res.name]=payload;render()}});
+    }
+    var all=readLocal(),id="L"+payload.ts+Math.floor(Math.random()*1e4);all[id]=payload;
+    try{localStorage.setItem(WALL.key,JSON.stringify(all))}catch(e){throw new Error("storage")}
+    wishes=all;render();return Promise.resolve();
+  }
+
+  /* --- form --- */
+  function showErr(m){dErr.textContent=m||""}
+  dM.addEventListener("input",function(){dCount.textContent=dM.value.length+"/300";showErr("")});
+  dN.addEventListener("input",function(){showErr("")});
+  Array.prototype.forEach.call(document.querySelectorAll(".seg button"),function(b){
+    b.addEventListener("click",function(){
+      att=b.getAttribute("data-v");showErr("");
+      Array.prototype.forEach.call(document.querySelectorAll(".seg button"),function(x){x.setAttribute("aria-checked",x===b?"true":"false")});
+    });
+  });
+  dForm.addEventListener("submit",function(ev){
+    ev.preventDefault();
+    if(sending)return;
+    var nama=clean(dN.value,40),pesan=clean(dM.value,300,true);
+    if(nama.length<2){showErr("Nama wajib diisi.");dN.focus();return}
+    if(pesan.length<3){showErr("Tulis ucapan dan doa Anda terlebih dahulu.");dM.focus();return}
+    if(att===null){showErr("Pilih konfirmasi kehadiran: Hadir atau Tidak Hadir.");return}
+    var last=0;try{last=+localStorage.getItem("undangan_last")||0}catch(e){}
+    var wait=WALL.cool-(Date.now()-last);
+    if(wait>0){showErr("Mohon tunggu "+Math.ceil(wait/1000)+" detik sebelum mengirim lagi.");return}
+    sending=true;dSend.disabled=true;dSend.textContent="Mengirim...";showErr("");
+    sendWish({nama:nama,pesan:pesan,hadir:att==="1",ts:Date.now()}).then(function(){
+      try{localStorage.setItem("undangan_last",String(Date.now()))}catch(e){}
+      dM.value="";dCount.textContent="0/300";wallList.scrollTop=0;
+      say("Terima kasih, ucapan Anda terkirim");
+    }).catch(function(){
+      showErr("Ucapan belum terkirim. Periksa koneksi lalu coba lagi.");
+    }).then(function(){sending=false;dSend.disabled=false;dSend.textContent="Kirim Ucapan"});
+  });
+
+  if(isLive)startStream();else startLocal();
 
   /* hitung mundur */
   var target=new Date(CFG.eventDate).getTime();
