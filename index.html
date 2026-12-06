@@ -247,6 +247,34 @@ html:not(.js) .orn i{transform:none}
 .step p{font-size:15.5px;font-weight:300;line-height:1.75}
 
 /* gift */
+
+/* konfirmasi hadiah */
+.role{margin:0 0 10px;font:500 10.5px/1.4 var(--body);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2)}
+.gcf{max-width:440px;margin:40px auto 0;padding:32px 22px 28px;border:1px solid rgba(230,205,152,.5);background:rgba(230,205,152,.05);text-align:left}
+.gcf h3{margin:0 0 10px;font:400 24px/1.25 var(--display);letter-spacing:.08em;text-indent:.08em;text-transform:uppercase;text-align:center}
+.gcf .gl{margin:0 auto;max-width:36ch;font-size:15px;font-weight:300;line-height:1.7;text-align:center;opacity:.92}
+.gsteps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.gsteps li{display:flex;align-items:flex-start;gap:12px;font-size:14.5px;line-height:1.55;font-weight:300}
+.gsteps b{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border:1px solid var(--gold-2);border-radius:50%;font:500 12px/1 var(--body);color:var(--gold-2)}
+.gf{margin-top:22px}
+.gf label,.gf .gl2{display:block;margin-bottom:7px;font:500 11px/1.6 var(--body);letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2)}
+.gf .gl2 i{font-style:normal;letter-spacing:.08em;text-transform:none;opacity:.75}
+.gf input{width:100%;padding:14px 16px;border:1px solid rgba(230,205,152,.45);background:rgba(255,255,255,.06);color:#fff;font:400 16px/1.5 var(--body);border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.gf input::placeholder{color:rgba(255,255,255,.5)}
+.gf input:focus{outline:0;border-color:var(--gold-2);box-shadow:0 0 0 3px rgba(230,205,152,.18)}
+.gf .inp .lockico{stroke:var(--gold-2)}
+.gf .inp.is-locked input{background:rgba(230,205,152,.1);border-style:dashed;border-color:rgba(230,205,152,.6)}
+.gf .gn{display:block;margin-top:6px;font-size:12.5px;line-height:1.5;opacity:.8}
+.gseg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gseg button{min-height:50px;padding:6px 8px;border:1px solid rgba(230,205,152,.45);background:transparent;border-radius:14px;color:inherit;font:500 13px/1.35 var(--body);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.gseg button small{display:block;font-weight:300;font-size:11.5px;opacity:.85}
+.gseg button[aria-checked="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.gerr{min-height:1.3em;margin:14px 0 0;font-size:13.5px;line-height:1.4;color:#f0a3ab;text-align:center}
+.gcf .btn{display:flex;width:100%;margin-top:6px}
+.gcf .gnote{margin:16px auto 0;max-width:38ch;font-size:13px;font-weight:300;line-height:1.7;text-align:center;opacity:.9}
+.gcf .gnote b{font-weight:500;color:var(--gold-2);overflow-wrap:anywhere}
+.gcf .gnote #gWaNum{white-space:nowrap}
+
 .wallets{display:grid;gap:18px;margin:38px auto 0;max-width:420px}
 .wallet{padding:26px 22px;border:1px solid rgba(230,205,152,.5);background:rgba(230,205,152,.05);text-align:center}
 .wallet .tag{display:inline-block;padding:4px 16px;border-radius:999px;background:var(--gold);color:var(--ink);font:500 12px/1.6 var(--body);letter-spacing:.3em}
@@ -581,26 +609,52 @@ html:not(.js) .orn i{transform:none}
 <section class="sec dark" id="hadiah">
   <div class="wrap center">
     <svg class="ico gift rv rv-zoom" viewBox="0 0 48 48" aria-hidden="true" style="width:54px;height:54px"><g class="lid"><rect x="6" y="15" width="36" height="8" rx="1.5"/><path d="M24 15c-3-8-12-8-11-3s8 3 11 3zM24 15c3-8 12-8 11-3s-8 3-11 3z"/></g><path d="M9 23v17h30V23M24 15v25"/></svg>
-    <h2 class="h-display rv rv-up" style="--d:.1s;margin-top:14px">Kirim Hadiah</h2>
+    <p class="eyebrow rv rv-up" style="--d:.05s;margin-top:14px">Tanda Kasih</p>
+    <h2 class="h-display rv rv-up" style="--d:.1s;margin-top:10px">Kirim Hadiah</h2>
     <div class="orn rv" style="--d:.2s"><i></i><b></b><i></i></div>
-    <p class="lead rv rv-up" style="--d:.25s">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Terima kasih untuk yang berkenan memberikan tanda kasih.</p>
+    <p class="lead rv rv-up" style="--d:.25s">Kehadiran dan doa restu Bapak/Ibu/Saudara/i merupakan hadiah terindah bagi kami. Namun apabila berkenan memberikan tanda kasih, dapat disalurkan melalui dompet digital berikut.</p>
     <div class="wallets">
       <div class="wallet rv rv-up" style="--d:.1s">
+        <p class="role">Mempelai Wanita</p>
         <span class="tag">DANA</span>
         <div class="num">0838 1624 7896</div>
         <p class="an">a/n Tiara Dewi Nurdianti</p>
-        <button class="btn ghost" type="button" data-copy="083816247896" data-msg="Nomor DANA disalin">Salin nomor</button>
+        <button class="btn ghost" type="button" data-who="tiara" data-copy="083816247896" data-msg="Nomor DANA disalin">Salin nomor</button>
       </div>
       <div class="wallet rv rv-up" style="--d:.2s">
+        <p class="role">Mempelai Pria</p>
         <span class="tag">DANA</span>
         <div class="num">0817 7948 3263</div>
         <p class="an">a/n Muhammad Nazaruddin</p>
-        <button class="btn ghost" type="button" data-copy="081779483263" data-msg="Nomor DANA disalin">Salin nomor</button>
+        <button class="btn ghost" type="button" data-who="nazar" data-copy="081779483263" data-msg="Nomor DANA disalin">Salin nomor</button>
       </div>
     </div>
-    <div class="cta rv rv-up" style="--d:.2s;margin-top:30px">
-      <a class="btn" id="waConfirm" href="#" target="_blank" rel="noopener">Konfirmasi Transfer / Kado</a>
-      <p class="mail-note">Konfirmasi lewat WhatsApp ke <b>0838 1624 7896</b></p>
+    <div class="gcf rv rv-up" style="--d:.15s" id="gcf">
+      <h3>Konfirmasi Pengiriman</h3>
+      <p class="gl">Setelah mengirim tanda kasih, mohon konfirmasi agar kami dapat mencatat dan menyampaikan terima kasih secara langsung.</p>
+      <ol class="gsteps">
+        <li><b>1</b><span>Kirim tanda kasih ke salah satu nomor DANA di atas.</span></li>
+        <li><b>2</b><span>Pastikan nama sudah sesuai, lalu buka WhatsApp melalui tombol di bawah.</span></li>
+        <li><b>3</b><span>Lampirkan bukti transfer pada pesan tersebut, lalu kirim.</span></li>
+      </ol>
+      <div class="gf">
+        <label for="gName">Nama Pengirim</label>
+        <div class="inp" id="gNameWrap">
+          <input id="gName" type="text" maxlength="40" autocomplete="name" placeholder="Tulis nama Anda">
+          <svg class="lockico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+        </div>
+        <small class="gn" id="gNote"></small>
+      </div>
+      <div class="gf">
+        <span class="gl2" id="gToLbl">Dikirim ke <i>(opsional)</i></span>
+        <div class="gseg" role="radiogroup" aria-labelledby="gToLbl">
+          <button type="button" role="radio" aria-checked="false" data-w="tiara">DANA<small>Tiara Dewi N.</small></button>
+          <button type="button" role="radio" aria-checked="false" data-w="nazar">DANA<small>M. Nazaruddin</small></button>
+        </div>
+      </div>
+      <p class="gerr" id="gErr" role="alert"></p>
+      <a class="btn" id="waConfirm" href="#" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+      <p class="gnote">Konfirmasi akan dikirim ke WhatsApp <b id="gWaNum">0838 1624 7896</b>.<br>Mohon sertakan <b>bukti transfer</b> dan <b>nama Anda</b>.</p>
     </div>
   </div>
 </section>
@@ -755,7 +809,42 @@ html:not(.js) .orn i{transform:none}
       if(!w) window.location.href=googleCalUrl();
     }
   });
-  document.getElementById("waConfirm").href="https://wa.me/"+CFG.wa+"?text="+encodeURIComponent("Assalamualaikum, saya "+guest+" ingin konfirmasi transfer/kado untuk pernikahan "+CFG.couple+".");
+  /* konfirmasi hadiah: nama otomatis dari link undangan, pesan WhatsApp tersusun rapi */
+  (function(){
+    var gN=document.getElementById("gName"),gW=document.getElementById("gNameWrap"),gNote=document.getElementById("gNote"),
+        gErr=document.getElementById("gErr"),gBtn=document.getElementById("waConfirm"),
+        seg=Array.prototype.slice.call(document.querySelectorAll(".gseg button")),to=null;
+    if(!gN||!gBtn)return;
+    var num="0"+String(CFG.wa).slice(2);
+    var gWa=document.getElementById("gWaNum");if(gWa)gWa.textContent=num.replace(/(\d{4})(?=\d)/g,"$1 ");
+    var DEST={tiara:"DANA a/n Tiara Dewi Nurdianti",nazar:"DANA a/n Muhammad Nazaruddin"};
+    var linked=guest!=="Tamu Undangan";
+    if(linked){gN.value=guest;gN.readOnly=true;gN.removeAttribute("autocomplete");gW.classList.add("is-locked");gNote.textContent="Nama terisi otomatis dari undangan Anda."}
+    else gNote.textContent="Tulis nama Anda agar mempelai dapat mencocokkan dengan bukti transfer.";
+    function nm(){return gN.value.replace(/\s+/g," ").trim().slice(0,40)}
+    function msg(){
+      var n=nm(),t="Assalamualaikum Wr. Wb.\n\nYth. "+CFG.couple+",\n\n"
+        +"Dengan hormat, saya mengonfirmasi bahwa tanda kasih untuk pernikahan Anda pada Sabtu, 26 Desember 2026 telah saya kirimkan.\n\n"
+        +"*Detail konfirmasi*\nNama pengirim: "+n+"\n"+(to?"Dikirim ke: "+DEST[to]+"\n":"")
+        +"\nBukti transfer saya lampirkan pada pesan ini.\n\n"
+        +"Semoga "+CFG.couple+" senantiasa diberkahi dalam pernikahan yang sakinah, mawaddah, warahmah. Aamiin.\n\n"
+        +"Terima kasih.\nWassalamualaikum Wr. Wb.\n\nHormat saya,\n"+n;
+      return t;
+    }
+    function link(){gBtn.href=nm().length>=2?"https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(msg()):"#"}
+    function pick(w){to=w;seg.forEach(function(b){b.setAttribute("aria-checked",b.getAttribute("data-w")===w?"true":"false")});link()}
+    seg.forEach(function(b){b.addEventListener("click",function(){pick(to===b.getAttribute("data-w")?null:b.getAttribute("data-w"))})});
+    /* menyalin nomor sekaligus memilih penerima */
+    Array.prototype.forEach.call(document.querySelectorAll(".wallet [data-who]"),function(b){b.addEventListener("click",function(){pick(b.getAttribute("data-who"))})});
+    /* nama selaras dengan form ucapan & doa */
+    gN.addEventListener("input",function(){gErr.textContent="";link();var d=document.getElementById("dName");if(d&&!d.readOnly)d.value=gN.value});
+    var dd=document.getElementById("dName");if(dd)dd.addEventListener("input",function(){if(!gN.readOnly){gN.value=dd.value;link()}});
+    gBtn.addEventListener("click",function(e){
+      if(nm().length<2){e.preventDefault();gErr.textContent="Mohon isi nama Anda terlebih dahulu agar konfirmasi dapat dikenali.";gN.focus();return}
+      gErr.textContent="";link();
+    });
+    link();
+  })();
   /* ====== DOA & UCAPAN LIVE ======
      Data disimpan di Firebase Realtime Database lewat REST + streaming (tanpa library).
      Isi CFG.firebaseUrl supaya ucapan tampil real-time di semua perangkat.
