@@ -1117,7 +1117,7 @@ tick();setInterval(tick,1000);
   function tryPlay(){var pr=audio.play();if(pr&&pr.catch)pr.catch(function(){})}
   function loadMusic(){
     if(window.__MUSIC||musicLoading)return;musicLoading=true;
-    var sc=document.createElement("script");sc.async=true;sc.src="music.js";
+    var sc=document.createElement("script");sc.async=true;sc.src="music.js?v=20261206";
     sc.onload=function(){if(window.__MUSIC){audio.src=window.__MUSIC;if(wantPlay)tryPlay()}};
     sc.onerror=function(){musicLoading=false};
     document.head.appendChild(sc);
