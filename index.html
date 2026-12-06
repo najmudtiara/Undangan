@@ -389,18 +389,35 @@ html:not(.js) .orn i{transform:none}
 
 /* galeri */
 #galeri{background:radial-gradient(120% 55% at 50% 0%,#6d2030 0,#4b1521 52%,#3a1019 100%)}
-.gal{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:460px;margin:38px auto 0;padding-bottom:44px;text-align:left}
-.gal-item{position:relative;display:block;width:100%;aspect-ratio:2/3;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--ink);cursor:zoom-in;box-shadow:0 22px 44px -18px rgba(0,0,0,.65);-webkit-tap-highlight-color:transparent}
-.gal-item:nth-child(even){top:44px}
+.gstack{max-width:460px;margin:30px auto 0;padding-bottom:40px}
+.gal{position:relative;width:min(280px,70vw);aspect-ratio:2/3;margin:34px auto 38px;perspective:1100px;perspective-origin:50% 22%;touch-action:pan-y;text-align:left;-webkit-user-select:none;user-select:none}
+.gal::before{content:"";position:absolute;left:6%;right:6%;bottom:-30px;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0));filter:blur(5px);pointer-events:none}
+.gal-item{--tx:26px;--ty:-32px;--tz:-120px;--r:8.5deg;--s:.91;--b:.64;--o:0;position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--ink);cursor:default;box-shadow:0 22px 44px -18px rgba(0,0,0,.7);-webkit-tap-highlight-color:transparent;transform-origin:50% 92%;transform:translate3d(var(--tx),var(--ty),var(--tz)) rotate(var(--r)) scale(var(--s));opacity:var(--o);filter:brightness(var(--b));z-index:var(--z,0);pointer-events:none;touch-action:pan-y;transition:transform .8s var(--ease),opacity .6s,filter .7s}
 .gal-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .gal-item::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(43,15,21,0) 58%,rgba(43,15,21,.6) 100%),rgba(110,25,40,.16)}
 .gal-item::after{content:"";position:absolute;inset:8px;z-index:2;pointer-events:none;border:1px solid rgba(230,205,152,.55);border-radius:10px;transition:inset .7s var(--ease),border-color .7s}
 .gal-zoom{position:absolute;right:14px;bottom:14px;z-index:3;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid rgba(230,205,152,.6);background:rgba(43,15,21,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--gold-2);transition:background .4s,transform .6s var(--ease)}
 .gal-zoom svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.gal-item:active img{transform:scale(1.04)}
-@media (hover:hover){.gal-item:hover img{transform:scale(1.07)}.gal-item:hover::after{inset:13px;border-color:var(--gold-2)}.gal-item:hover .gal-zoom{background:rgba(196,160,106,.35);transform:scale(1.08)}}
+.gal-item[data-pos="0"]{--tx:0px;--ty:0px;--tz:0px;--r:0deg;--s:1;--b:1;--o:1;--z:8;pointer-events:auto;cursor:grab}
+.gal-item[data-pos="1"]{--tx:20px;--ty:-13px;--tz:-40px;--r:4.5deg;--s:.97;--b:.86;--o:1;--z:7}
+.gal-item[data-pos="2"]{--tx:-22px;--ty:-23px;--tz:-80px;--r:-6deg;--s:.94;--b:.74;--o:1;--z:6}
+.gal-item[data-pos="3"]{--tx:26px;--ty:-32px;--tz:-120px;--r:8.5deg;--s:.91;--b:.64;--o:1;--z:5}
+.gal-item.out-l{--tx:-135%;--ty:-6%;--tz:60px;--r:-17deg;--s:1;--b:1;--o:0;--z:20;pointer-events:none;transition:transform .5s var(--ease),opacity .5s}
+.gal-item.out-r{--tx:135%;--ty:-6%;--tz:60px;--r:17deg;--s:1;--b:1;--o:0;--z:20;pointer-events:none;transition:transform .5s var(--ease),opacity .5s}
+.gal-item.nt{transition:none!important}
+.gal-item.drag{transition:none;cursor:grabbing}
+.gal-item:not([data-pos="0"]) .gal-zoom{opacity:0}
+.gal-item[data-pos="0"]:active img{transform:scale(1.03)}
+@media (hover:hover){.gal-item[data-pos="0"]:hover img{transform:scale(1.05)}.gal-item[data-pos="0"]:hover::after{inset:13px;border-color:var(--gold-2)}.gal-item[data-pos="0"]:hover .gal-zoom{background:rgba(196,160,106,.35);transform:scale(1.08)}}
 .gal-item:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
-@media (min-width:760px){.gal{max-width:520px;gap:18px}.gal-item:nth-child(even){top:52px}.gal{padding-bottom:52px}}
+@media (min-width:760px){.gal{width:300px}}
+.gnav{display:flex;align-items:center;justify-content:center;gap:24px}
+.gbtn{display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid rgba(230,205,152,.55);background:rgba(43,15,21,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold-2);cursor:pointer;transition:background .3s,transform .3s var(--ease);-webkit-tap-highlight-color:transparent}
+.gbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gbtn:hover{background:rgba(196,160,106,.28);transform:scale(1.06)}
+.gbtn:active{transform:scale(.94)}
+.gbtn:focus-visible,.gal-item:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+.gcount{min-width:64px;text-align:center;font:400 18px/1 var(--display);letter-spacing:.2em;color:var(--gold-2)}
 
 /* lightbox */
 .lb-lock,.lb-lock body{overflow:hidden}
@@ -428,7 +445,7 @@ html:not(.js) .orn i{transform:none}
 .lb-dot::after{content:"";position:absolute;inset:-12px -5px}
 .lb-dot.on{width:26px;background:var(--gold-2)}
 @media (hover:none),(max-width:640px){.lb-nav{display:none}}
-@media (prefers-reduced-motion:reduce){.lb.open .lb-slide img{animation:none}.gal-item img,.gal-item::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.lb.open .lb-slide img{animation:none}.gal-item img,.gal-item::after,.gal-item{transition:none!important}}
 
 #toast{position:fixed;left:50%;bottom:max(80px,calc(env(safe-area-inset-bottom,0px) + 72px));z-index:60;transform:translate3d(-50%,20px,0);padding:10px 20px;border-radius:999px;background:var(--sand);color:var(--ink);font:500 14px/1.4 var(--body);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s var(--ease)}
 #toast.show{opacity:1;transform:translate3d(-50%,0,0)}
@@ -633,23 +650,42 @@ html:not(.js) .orn i{transform:none}
 <!-- ======== HADIAH ======== -->
 <section class="sec dark" id="galeri">
   <div class="wrap center">
-    <p class="eyebrow rv rv-up">Momen Kebersamaan</p>
+    <p class="eyebrow rv rv-up">Jejak Cinta Kami</p>
     <h2 class="h-display rv rv-up" style="--d:.1s;margin-top:10px">Galeri Foto</h2>
     <div class="orn rv" style="--d:.2s"><i></i><b></b><i></i></div>
-    <p class="lead rv rv-up" style="--d:.2s">Sentuh foto untuk melihat lebih dekat, lalu geser ke kiri atau kanan.</p>
-    <div class="gal">
-      <button type="button" class="gal-item rv rv-up" style="--d:.1s" data-full="gallery-1.jpg" data-alt="Tiara dan Najmuddin berpose di depan pintu kayu berukir dan rangkaian bunga merah" aria-label="Buka foto 1 dari 4">
-        <img src="gallery-1-t.jpg" alt="Tiara dan Najmuddin berpose di depan pintu kayu berukir dan rangkaian bunga merah" width="560" height="840" loading="lazy" decoding="async"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>
+    <p class="lead rv rv-up" style="--d:.2s">Setiap potret menyimpan cerita, doa, dan harapan yang kami titipkan untuk hari bahagia ini.</p>
+    <div class="gstack rv rv-up" style="--d:.2s" id="gstack">
+      <div class="gal" id="gal" role="group" aria-roledescription="tumpukan foto" aria-label="Galeri foto">
+      <button type="button" class="gal-item" data-pos="0" data-full="gallery-1.jpg" data-alt="Tiara dan Najmuddin berpose di depan pintu kayu berukir dan rangkaian bunga merah" aria-label="Buka foto 1 dari 8">
+        <img src="gallery-1-t.jpg" alt="Tiara dan Najmuddin berpose di depan pintu kayu berukir dan rangkaian bunga merah" width="560" height="840" loading="lazy" decoding="async" draggable="false"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>
       </button>
-      <button type="button" class="gal-item rv rv-up" style="--d:.25s" data-full="gallery-2.jpg" data-alt="Tiara dan Najmuddin duduk bersimpuh di depan sketsel kayu berukir dan bunga merah" aria-label="Buka foto 2 dari 4">
-        <img src="gallery-2-t.jpg" alt="Tiara dan Najmuddin duduk bersimpuh di depan sketsel kayu berukir dan bunga merah" width="560" height="840" loading="lazy" decoding="async"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>
+      <button type="button" class="gal-item" data-pos="1" data-full="gallery-2.jpg" data-alt="Tiara dan Najmuddin duduk bersimpuh di depan sketsel kayu berukir dan bunga merah" aria-label="Buka foto 2 dari 8">
+        <img src="gallery-2-t.jpg" alt="Tiara dan Najmuddin duduk bersimpuh di depan sketsel kayu berukir dan bunga merah" width="560" height="840" loading="lazy" decoding="async" draggable="false"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>
       </button>
-      <button type="button" class="gal-item rv rv-up" style="--d:.1s" data-full="gallery-3.jpg" data-alt="Najmuddin duduk memegang keris dan Tiara duduk di sampingnya di atas kain beludru merah" aria-label="Buka foto 3 dari 4">
-        <img src="gallery-3-t.jpg" alt="Najmuddin duduk memegang keris dan Tiara duduk di sampingnya di atas kain beludru merah" width="560" height="840" loading="lazy" decoding="async"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>
+      <button type="button" class="gal-item" data-pos="2" data-full="gallery-3.jpg" data-alt="Najmuddin duduk memegang keris dan Tiara duduk di sampingnya di atas kain beludru merah" aria-label="Buka foto 3 dari 8">
+        <img src="gallery-3-t.jpg" alt="Najmuddin duduk memegang keris dan Tiara duduk di sampingnya di atas kain beludru merah" width="560" height="840" loading="lazy" decoding="async" draggable="false"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>
       </button>
-      <button type="button" class="gal-item rv rv-up" style="--d:.25s" data-full="gallery-4.jpg" data-alt="Tiara dan Najmuddin duduk berdampingan di depan pintu kayu berukir" aria-label="Buka foto 4 dari 4">
-        <img src="gallery-4-t.jpg" alt="Tiara dan Najmuddin duduk berdampingan di depan pintu kayu berukir" width="560" height="840" loading="lazy" decoding="async"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>
+      <button type="button" class="gal-item" data-pos="3" data-full="gallery-4.jpg" data-alt="Tiara dan Najmuddin duduk berdampingan di depan pintu kayu berukir" aria-label="Buka foto 4 dari 8">
+        <img src="gallery-4-t.jpg" alt="Tiara dan Najmuddin duduk berdampingan di depan pintu kayu berukir" width="560" height="840" loading="lazy" decoding="async" draggable="false"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>
       </button>
+      <button type="button" class="gal-item" data-pos="4" data-full="gallery-5.jpg" data-alt="Tiara dan Najmuddin berdiri berdekatan di depan rangkaian bunga merah dan kain beludru" aria-label="Buka foto 5 dari 8">
+        <img src="gallery-5-t.jpg" alt="Tiara dan Najmuddin berdiri berdekatan di depan rangkaian bunga merah dan kain beludru" width="560" height="840" loading="lazy" decoding="async" draggable="false"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>
+      </button>
+      <button type="button" class="gal-item" data-pos="5" data-full="gallery-6.jpg" data-alt="Najmuddin berdiri di belakang Tiara yang duduk di atas kain beludru merah" aria-label="Buka foto 6 dari 8">
+        <img src="gallery-6-t.jpg" alt="Najmuddin berdiri di belakang Tiara yang duduk di atas kain beludru merah" width="560" height="840" loading="lazy" decoding="async" draggable="false"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>
+      </button>
+      <button type="button" class="gal-item" data-pos="6" data-full="gallery-7.jpg" data-alt="Tiara dan Najmuddin berdiri berdampingan di depan pintu kayu berukir" aria-label="Buka foto 7 dari 8">
+        <img src="gallery-7-t.jpg" alt="Tiara dan Najmuddin berdiri berdampingan di depan pintu kayu berukir" width="560" height="840" loading="lazy" decoding="async" draggable="false"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>
+      </button>
+      <button type="button" class="gal-item" data-pos="7" data-full="gallery-8.jpg" data-alt="Tiara dan Najmuddin duduk berhadapan dengan latar gelap dan pintu kayu berukir" aria-label="Buka foto 8 dari 8">
+        <img src="gallery-8-t.jpg" alt="Tiara dan Najmuddin duduk berhadapan dengan latar gelap dan pintu kayu berukir" width="560" height="840" loading="lazy" decoding="async" draggable="false"><span class="gal-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg></span>
+      </button>
+      </div>
+      <div class="gnav">
+        <button type="button" class="gbtn" id="gPrev" aria-label="Foto sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="gcount" id="gCount" aria-live="polite">1 / 8</span>
+        <button type="button" class="gbtn" id="gNext" aria-label="Foto berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -1167,6 +1203,100 @@ tick();setInterval(tick,1000);
       }else say(fallbackCopy(t)?m:"Tekan lama pada nomor untuk menyalin");
     });
   });
+  /* ====== TUMPUKAN FOTO 3D ====== */
+  (function(){
+    var gal=document.getElementById("gal");if(!gal)return;
+    var cards=Array.prototype.slice.call(gal.querySelectorAll(".gal-item")),n=cards.length;
+    var bPrev=document.getElementById("gPrev"),bNext=document.getElementById("gNext"),cnt=document.getElementById("gCount");
+    if(n<2)return;
+    var order=cards.slice(),busy=false,dragged=false,t=null;
+    function place(){
+      order.forEach(function(c,i){
+        c.dataset.pos=i;
+        c.tabIndex=i===0?0:-1;
+        if(i===0)c.removeAttribute("aria-hidden");else c.setAttribute("aria-hidden","true");
+      });
+      cnt.textContent=(cards.indexOf(order[0])+1)+" / "+n;
+    }
+    place();
+    function ms(v){return reduce?10:v}
+    function advance(dir){
+      if(busy)return;busy=true;
+      var c=order[0];c.classList.remove("drag");c.style.transition="";
+      void c.offsetWidth;
+      order=order.slice(1).concat(c);
+      c.style.setProperty("--z",20);
+      /* kartu lain maju sekarang, kartu yang dibuang terbang keluar */
+      order.forEach(function(x,i){if(x!==c){x.dataset.pos=i;x.tabIndex=i===0?0:-1;if(i===0)x.removeAttribute("aria-hidden");else x.setAttribute("aria-hidden","true")}});
+      cnt.textContent=(cards.indexOf(order[0])+1)+" / "+n;
+      c.classList.add(dir<0?"out-l":"out-r");c.style.transform="";
+      setTimeout(function(){
+        c.classList.add("nt");c.classList.remove("out-l","out-r");
+        c.dataset.pos=n-1;c.tabIndex=-1;c.setAttribute("aria-hidden","true");c.style.removeProperty("--z");
+        void c.offsetWidth;c.classList.remove("nt");busy=false;
+      },ms(480));
+    }
+    function back(){
+      if(busy)return;busy=true;
+      var c=order[n-1];
+      c.classList.add("nt","out-l");c.style.setProperty("--z",20);
+      order=[c].concat(order.slice(0,n-1));
+      order.forEach(function(x,i){if(x!==c){x.dataset.pos=i;x.tabIndex=-1;x.setAttribute("aria-hidden","true")}});
+      void c.offsetWidth;
+      c.dataset.pos=0;c.tabIndex=0;c.removeAttribute("aria-hidden");c.classList.remove("nt");
+      void c.offsetWidth;c.classList.remove("out-l");
+      cnt.textContent=(cards.indexOf(c)+1)+" / "+n;
+      setTimeout(function(){c.style.removeProperty("--z");busy=false},ms(520));
+    }
+    bNext.addEventListener("click",function(){advance(-1)});
+    bPrev.addEventListener("click",back);
+
+    /* geser kartu paling atas: miring mengikuti jari, lepas untuk membuang ke belakang tumpukan */
+    gal.addEventListener("pointerdown",function(e){
+      if(busy||(e.pointerType==="mouse"&&e.button!==0))return;
+      var c=e.target.closest&&e.target.closest(".gal-item");
+      if(!c||c!==order[0])return;
+      var x0=e.clientX,y0=e.clientY,last=x0,lt=e.timeStamp,vx=0,moving=false,id=e.pointerId;
+      function mv(ev){
+        if(ev.pointerId!==id)return;
+        var dx=ev.clientX-x0,dy=ev.clientY-y0;
+        if(!moving){
+          if(Math.abs(dx)<8)return;
+          if(Math.abs(dy)>Math.abs(dx)*1.2){end(ev,true);return}
+          moving=true;c.classList.add("drag");try{c.setPointerCapture(id)}catch(_){}
+        }
+        var dt=ev.timeStamp-lt;if(dt>0){vx=(ev.clientX-last)/dt}last=ev.clientX;lt=ev.timeStamp;
+        var w=gal.clientWidth||280,k=Math.max(-1.2,Math.min(1.2,dx/w));
+        c.style.transform="translate3d("+dx+"px,"+(-Math.abs(dx)*.04)+"px,0) rotateY("+(-k*16).toFixed(2)+"deg) rotate("+(k*12).toFixed(2)+"deg)";
+        if(ev.cancelable&&moving)ev.preventDefault();
+      }
+      function end(ev,cancel){
+        if(ev&&ev.pointerId!==id)return;
+        document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",end);document.removeEventListener("pointercancel",end);
+        if(!moving)return;
+        dragged=true;clearTimeout(t);t=setTimeout(function(){dragged=false},350);
+        var dx=(ev?ev.clientX:last)-x0,w=gal.clientWidth||280;
+        c.classList.remove("drag");
+        if(!cancel&&(Math.abs(dx)>w*.28||(Math.abs(vx)>.5&&Math.abs(dx)>24))){advance(dx<0?-1:1)}
+        else{c.style.transform="";}
+      }
+      document.addEventListener("pointermove",mv,{passive:false});
+      document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
+    });
+    /* ketuk setelah geser jangan membuka lightbox */
+    gal.addEventListener("click",function(e){if(dragged){e.stopPropagation();e.preventDefault();dragged=false}},true);
+    gal.addEventListener("dragstart",function(e){e.preventDefault()});
+    document.getElementById("gstack").addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight"){e.preventDefault();advance(-1)}
+      else if(e.key==="ArrowLeft"){e.preventDefault();back()}
+    });
+    /* setelah lightbox ditutup, foto yang terakhir dilihat naik ke paling atas */
+    document.addEventListener("lb:close",function(e){
+      var i=e.detail,c=cards[i];if(!c||c===order[0])return;
+      var k=order.indexOf(c);order=order.slice(k).concat(order.slice(0,k));place();
+      try{c.focus({preventScroll:true})}catch(_){}
+    });
+  })();
   /* ====== GALERI + LIGHTBOX ====== */
   (function(){
     var items=Array.prototype.slice.call(document.querySelectorAll(".gal-item")),lb=document.getElementById("lb");
@@ -1221,6 +1351,7 @@ tick();setInterval(tick,1000);
       if(!isOpen)return;isOpen=false;
       lb.classList.remove("open");lb.setAttribute("aria-hidden","true");document.documentElement.classList.remove("lb-lock");
       if(trigger){try{trigger.focus({preventScroll:true})}catch(e){}}
+      try{document.dispatchEvent(new CustomEvent("lb:close",{detail:cur}))}catch(e){}
       if(!fromPop&&history.state&&history.state.lb){try{history.back()}catch(e){}}
     }
     window.addEventListener("popstate",function(){if(isOpen)close(true)});
