@@ -3,6 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style id="lic-hide">html:not(.lic-ok){visibility:hidden}</style>
+<script>
+(function(){
+  var d=document,h=d.documentElement,t;
+  function show(){clearTimeout(t);h.classList.add("lic-ok")}
+  function lock(){
+    show();
+    try{window.stop()}catch(e){}
+    function paint(){
+      d.body.textContent="";
+      var m=d.createElement("div");
+      m.setAttribute("style","position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#2b0f15;color:#f7ede6;font:16px/1.6 system-ui,sans-serif;text-align:center");
+      m.textContent="Lisensi tidak ditemukan. Situs ini dilindungi hak cipta Tazfa Syarif.";
+      d.body.appendChild(m);
+    }
+    if(d.body)paint();else d.addEventListener("DOMContentLoaded",paint);
+  }
+  t=setTimeout(show,3500);
+  fetch(new URL("LICENSE",location.href).href,{cache:"no-cache"}).then(function(r){
+    if(r.status===404||r.status===410)return "";
+    if(!r.ok)throw new Error("net");
+    return r.text();
+  }).then(function(x){
+    if(x.indexOf("Tazfa Syarif")<0||x.indexOf("LIC-TS-2026-UNDANGAN")<0)lock();else show();
+  }).catch(function(){show()});
+})();
+</script>
 <meta name="robots" content="noindex,nofollow">
 <title>Pembuat Link Undangan - Tiara &amp; Najmuddin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
