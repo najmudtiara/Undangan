@@ -190,7 +190,7 @@ details .btn{margin-top:10px}
       o[k.toLowerCase()==="instagram"?"ig":"tt"]=h;return " ";
     });
     s=s.replace(/(^|[\s,;|])(?:(ig|instagram|tt|tiktok)\s*[:=]\s*@?|@)([A-Za-z0-9._]+)/gi,function(a,pre,k,h){
-      if(!k)o.bare=h;else o[/^i/i.test(k)?"ig":"tt"]=h;
+      if(!k)o.bares.push(h);else o[/^i/i.test(k)?"ig":"tt"]=h;
       return pre;
     });
     return s.replace(/\s+/g," ").trim();
@@ -204,7 +204,7 @@ details .btn{margin-top:10px}
     return name.replace(/[-_\s]+/g," ").trim().replace(/\b\w/g,function(c){return c.toUpperCase()});
   }
   function parseLine(line){
-    var o={phone:"",ig:"",tt:"",bare:""},name="";
+    var o={phone:"",ig:"",tt:"",bare:"",bares:[]},name="";
     if(line.indexOf("\t")>=0){
       var plain=[];
       line.split("\t").forEach(function(c){
@@ -213,8 +213,10 @@ details .btn{margin-top:10px}
         var r=take(c,o);if(r)plain.push(r);
       });
       name=plain[0]||"";
-      if(!o.ig&&plain[1])o.ig=cleanHandle(plain[1]);
-      if(!o.tt&&plain[2])o.tt=cleanHandle(plain[2]);
+      if(!o.bares.length){
+        if(!o.ig&&plain[1])o.ig=cleanHandle(plain[1]);
+        if(!o.tt&&plain[2])o.tt=cleanHandle(plain[2]);
+      }
     }else{
       var r=take(unq(line),o).replace(/[\s,|;]+$/,"");
       var m=r.match(/[\s,|;]+(\+?\(?\d[\d\s().-]{6,}\d)\s*$/);
@@ -224,6 +226,12 @@ details .btn{margin-top:10px}
         if(m){o.phone=normPhone(m[1]);r=r.slice(m[0].length)}
       }
       name=r.replace(/^[\s,|;]+|[\s,|;]+$/g,"");
+    }
+    if(o.bares.length>1){
+      if(!o.ig)o.ig=o.bares[0];
+      if(!o.tt)o.tt=o.bares[1];
+    }else if(o.bares.length===1){
+      o.bare=o.bares[0];
     }
     name=name.replace(/\s+/g," ").trim().slice(0,60);
     return {name:name,phone:o.phone,ig:o.ig||o.bare,tt:o.tt||o.bare};
@@ -268,6 +276,20 @@ details .btn{margin-top:10px}
     if(S.plat==="ig")return h?"https://ig.me/m/"+h:"https://www.instagram.com/direct/inbox/";
     return h?"https://www.tiktok.com/@"+h:"https://www.tiktok.com/messages";
   }
+  function sendLabel(g){
+    if(S.plat==="wa")return "Kirim WhatsApp";
+    if(S.plat==="ig")return g.ig?"Chat Instagram":"Buka Instagram";
+    return g.tt?"Buka profil TikTok":"Buka TikTok";
+  }
+  function copiedNote(g){
+    if(S.plat==="ig")return g.ig?"Pesan disalin, tempel di chat Instagram":"Pesan disalin, cari akunnya lalu tempel";
+    return g.tt?"Pesan disalin, ketuk Pesan di profil lalu tempel":"Pesan disalin, cari akunnya lalu tempel";
+  }
+  function profileUrl(g){
+    var h=g[S.plat];
+    if(!h||S.plat==="wa")return "";
+    return S.plat==="ig"?"https://www.instagram.com/"+h+"/":"https://www.tiktok.com/@"+h;
+  }
   function contact(g){
     if(S.plat==="wa")return g.phone?"+"+g.phone:"";
     return g[S.plat]?"@"+g[S.plat]:"";
@@ -292,7 +314,9 @@ details .btn{margin-top:10px}
     $("tplTitle").textContent="Pesan "+LABEL[S.plat];
     $("tplHint").textContent=S.plat==="wa"
       ?"Pakai {nama} dan {link}, keduanya otomatis diisi untuk tiap tamu."
-      :"Pakai {nama} dan {link}. "+LABEL[S.plat]+" tidak bisa mengisi pesan otomatis, jadi tombol kirim menyalin pesan lengkap lalu membuka "+LABEL[S.plat]+", tinggal tempel di DM.";
+      :(S.plat==="ig"
+        ?"Pakai {nama} dan {link}. Instagram tidak bisa mengisi pesan otomatis, jadi tombol chat menyalin pesan lengkap lalu membuka chat akun tamu, tinggal tempel dan kirim."
+        :"Pakai {nama} dan {link}. TikTok tidak punya link langsung ke chat akun pribadi, jadi tombol menyalin pesan lengkap lalu membuka profil tamu. Ketuk Pesan, tempel, kirim.");
     $("tpl").value=S.tpls[S.plat];
   }
 
@@ -315,10 +339,10 @@ details .btn{margin-top:10px}
       var acts=el("div","acts");
       var c=el("button","btn sm","Salin pesan + link");c.type="button";
       c.addEventListener("click",function(){copy(message(g),"Pesan untuk "+g.name+" disalin")});
-      var w=el("a","btn sm pri","Kirim "+LABEL[S.plat]);w.href=sendUrl(g);w.target="_blank";w.rel="noopener";
+      var w=el("a","btn sm pri",sendLabel(g));w.href=sendUrl(g);w.target="_blank";w.rel="noopener";
       w.addEventListener("click",function(){
         sel=g.link;preview();
-        if(S.plat!=="wa")copy(message(g),"Pesan disalin, tempel di DM "+LABEL[S.plat]);
+        if(S.plat!=="wa")copy(message(g),copiedNote(g));
       });
       var open=el("a",null,"Buka");open.href=g.link;open.target="_blank";open.rel="noopener";
       var lab=el("label","sent");
@@ -328,7 +352,10 @@ details .btn{margin-top:10px}
         li.classList.toggle("done",cb.checked);save();counter();
       });
       lab.appendChild(cb);lab.appendChild(document.createTextNode("Terkirim"));
-      var sub=el("div","sub");sub.appendChild(open);sub.appendChild(lab);acts.appendChild(c);acts.appendChild(w);acts.appendChild(sub);
+      var sub=el("div","sub");sub.appendChild(open);
+      var pu=profileUrl(g);
+      if(pu){var pf=el("a",null,"Profil");pf.href=pu;pf.target="_blank";pf.rel="noopener";sub.appendChild(pf)}
+      sub.appendChild(lab);acts.appendChild(c);acts.appendChild(w);acts.appendChild(sub);
       li.appendChild(acts);ul.appendChild(li);
     });
     counter();preview();
