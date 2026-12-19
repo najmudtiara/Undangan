@@ -149,17 +149,15 @@ details .btn{margin-top:10px}
   function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},2600)}
 
   function copy(text,ok){
-    function fb(){
-      var t=document.createElement("textarea");
-      t.value=text;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";
-      document.body.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);
-      var done=false;try{done=document.execCommand("copy")}catch(e){}
-      document.body.removeChild(t);
-      toast(done?ok:"Gagal menyalin. Tekan lama pada teks lalu pilih Salin.");
-    }
+    var t=document.createElement("textarea");
+    t.value=text;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(t);t.select();t.setSelectionRange(0,t.value.length);
+    var done=false;try{done=document.execCommand("copy")}catch(e){}
+    document.body.removeChild(t);
+    if(done){toast(ok);return}
     if(navigator.clipboard&&window.isSecureContext){
-      navigator.clipboard.writeText(text).then(function(){toast(ok)},fb);
-    }else fb();
+      navigator.clipboard.writeText(text).then(function(){toast(ok)},function(){toast("Gagal menyalin. Tekan lama pada teks lalu pilih Salin.")});
+    }else toast("Gagal menyalin. Tekan lama pada teks lalu pilih Salin.");
   }
 
   function normPhone(p){
@@ -276,15 +274,8 @@ details .btn{margin-top:10px}
     if(S.plat==="ig")return h?"https://ig.me/m/"+h:"https://www.instagram.com/direct/inbox/";
     return h?"https://www.tiktok.com/@"+h:"https://www.tiktok.com/messages";
   }
-  function sendLabel(g){
-    if(S.plat==="wa")return "Kirim WhatsApp";
-    if(S.plat==="ig")return g.ig?"Chat Instagram":"Buka Instagram";
-    return g.tt?"Buka profil TikTok":"Buka TikTok";
-  }
-  function copiedNote(g){
-    if(S.plat==="ig")return g.ig?"Pesan disalin, tempel di chat Instagram":"Pesan disalin, cari akunnya lalu tempel";
-    return g.tt?"Pesan disalin, ketuk Pesan di profil lalu tempel":"Pesan disalin, cari akunnya lalu tempel";
-  }
+  function sendLabel(){return "Send "+LABEL[S.plat]}
+  function copiedNote(){return "Pesan disalin. Di chat "+LABEL[S.plat]+", tekan lama kolom pesan lalu pilih Tempel"}
   function profileUrl(g){
     var h=g[S.plat];
     if(!h||S.plat==="wa")return "";
