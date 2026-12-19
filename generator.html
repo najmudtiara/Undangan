@@ -163,7 +163,13 @@ details .btn{margin-top:10px}
   }
 
   function normPhone(p){
-    var d=String(p).replace(/\D/g,"");
+    p=String(p).trim();
+    var plus=p.charAt(0)==="+",d=p.replace(/\D/g,"");
+    if(plus||d.indexOf("00")===0){
+      d=d.replace(/^00/,"");
+      return d.indexOf("620")===0?"62"+d.slice(3):d;
+    }
+    if(d.indexOf("620")===0)return "62"+d.slice(3);
     if(d.indexOf("62")===0)return d;
     if(d.charAt(0)==="0")return "62"+d.slice(1);
     if(d.charAt(0)==="8")return "62"+d;
@@ -211,10 +217,10 @@ details .btn{margin-top:10px}
       if(!o.tt&&plain[2])o.tt=cleanHandle(plain[2]);
     }else{
       var r=take(unq(line),o).replace(/[\s,|;]+$/,"");
-      var m=r.match(/[\s,|;]+(\+?\d[\d\s-]{6,}\d)\s*$/);
+      var m=r.match(/[\s,|;]+(\+?\(?\d[\d\s().-]{6,}\d)\s*$/);
       if(m){o.phone=normPhone(m[1]);r=r.slice(0,m.index)}
       else{
-        m=r.match(/^(\+?\d[\d\s-]{6,}\d)[\s,|;]+/);
+        m=r.match(/^(\+?\(?\d[\d\s().-]{6,}\d)[\s,|;]+/);
         if(m){o.phone=normPhone(m[1]);r=r.slice(m[0].length)}
       }
       name=r.replace(/^[\s,|;]+|[\s,|;]+$/g,"");
