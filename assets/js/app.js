@@ -563,12 +563,12 @@ tick();setInterval(tick,1000);
     });
   })();
 
-  /* --- penghitung tamu: bertambah STEP (10) per perangkat, setelah tamu sampai di bagian penutup --- */
+  /* --- penghitung dilihat: tiap klik "Buka Undangan" menambah STEP (10), termasuk setelah halaman di-refresh --- */
   (function(){
     var base=(CFG.firebaseUrl||"").replace(/\/+$/,"");
-    var box=document.getElementById("viewBox"),num=document.getElementById("viewNum"),end=document.getElementById("viewEnd");
-    if(!base||!box||!num||!end||!window.IntersectionObserver)return;
-    var KEY="undangan_viewed_v1",HOST="najmudtiara.github.io",STEP=10,shown=-1,counted=false,dwell=null,poll=null;
+    var box=document.getElementById("viewBox"),num=document.getElementById("viewNum"),end=document.getElementById("viewEnd"),openBtn=document.getElementById("openBtn");
+    if(!base||!box||!num)return;
+    var HOST="najmudtiara.github.io",STEP=10,shown=-1,counted=false,poll=null;
     function fmt(n){try{return n.toLocaleString("id-ID")}catch(e){return String(n)}}
     function paint(n){
       if(typeof n!=="number"||!isFinite(n)||n<0)return;
@@ -584,27 +584,20 @@ tick();setInterval(tick,1000);
     }
     function startPoll(){if(poll)return;read();poll=setInterval(read,10000)}
     function stopPoll(){clearInterval(poll);poll=null}
-    function canCount(){
-      if(location.hostname!==HOST)return false;
-      try{localStorage.setItem("__t","1");localStorage.removeItem("__t");return !localStorage.getItem(KEY)}catch(e){return false}
-    }
     function count(){
       if(counted)return;counted=true;
-      if(!canCount())return;
-      try{localStorage.setItem(KEY,String(Date.now()))}catch(e){return}
+      if(location.hostname!==HOST)return;
       fetch(base+"/views.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({".sv":{increment:STEP}})})
         .then(function(r){if(!r.ok)throw 0;return r.json()})
         .then(function(v){paint(v)})
-        .catch(function(){try{localStorage.removeItem(KEY)}catch(e){}});
+        .catch(function(){});
     }
-    new IntersectionObserver(function(list){
-      list.forEach(function(e){
-        if(e.isIntersecting){
-          startPoll();
-          if(!counted&&gate.classList.contains("open")){clearTimeout(dwell);dwell=setTimeout(count,1500)}
-        }else{stopPoll();clearTimeout(dwell)}
-      });
-    }).observe(end);
+    if(openBtn)openBtn.addEventListener("click",count);
+    if(end&&window.IntersectionObserver){
+      new IntersectionObserver(function(list){
+        list.forEach(function(e){if(e.isIntersecting)startPoll();else stopPoll()});
+      }).observe(end);
+    }
   })();
 
   /* --- tombol kontak: email dan WhatsApp, pesan awal memuat nama tamu dari link --- */
