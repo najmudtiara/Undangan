@@ -105,7 +105,7 @@ details .btn{margin-top:10px}
   <p class="cap">Begini nama tamu tampil di cover undangan. Ketuk nama di daftar untuk melihatnya.</p>
 
   <h3>Daftar tamu</h3>
-  <p class="hint">Satu tamu per baris. Bisa langsung tempel dari Google Sheets atau Excel: kolom nama (nama depan dan belakang boleh terpisah) dan kolom nomor, urutan bebas. Baris judul kolom ikut ditempel juga boleh. Akun Instagram atau TikTok tulis pakai @, atau beri judul kolom Instagram dan TikTok. Boleh juga diketik, contoh: Budi Santoso, 0812 3456 7890, @budi</p>
+  <p class="hint">Satu tamu per baris. Bisa langsung tempel dari Google Sheets atau Excel: kolom nama (nama depan dan belakang boleh terpisah) dan kolom nomor, urutan bebas. Baris judul kolom ikut ditempel juga boleh. Akun Instagram atau TikTok tulis pakai @, atau beri judul kolom Instagram dan TikTok. Atau klik Upload kontak untuk memasukkan file export kontak (CSV dari Google Kontak atau Outlook, dan VCF). Boleh juga diketik, contoh: Budi Santoso, 0812 3456 7890, @budi</p>
   <textarea id="list" spellcheck="false" autocapitalize="words" placeholder="Budi Santoso&#10;Bapak Hasan dan Ibu Siti, 0812 3456 7890, @hasan"></textarea>
 
   <div class="tabs" role="group" aria-label="Kirim lewat">
@@ -117,6 +117,7 @@ details .btn{margin-top:10px}
   <div class="bar">
     <span class="count" id="count">0 tamu</span>
     <div class="g">
+      <button class="btn sm" id="upload" type="button">Upload kontak</button>
       <button class="btn sm" id="sample" type="button">Isi contoh</button>
       <button class="btn sm" id="copyAll" type="button">Salin semua link</button>
       <button class="btn sm" id="csvExt" type="button">CSV untuk extension</button>
@@ -125,6 +126,7 @@ details .btn{margin-top:10px}
     </div>
   </div>
 
+  <input type="file" id="file" accept=".csv,.vcf,.vcard,.tsv,.txt,text/csv,text/vcard,text/x-vcard" hidden>
   <ul class="rows" id="rows"></ul>
   <p class="empty" id="empty">Tulis nama tamu di kotak atas, linknya langsung jadi di sini.</p>
 
@@ -309,6 +311,125 @@ details .btn{margin-top:10px}
     });
     return out;
   }
+  function csvRows(text){
+    text=text.replace(/^\ufeff/,"");
+    var first=text.split(/\r?\n/)[0]||"";
+    var delim=[",",";","\t"].reduce(function(b,c){return first.split(c).length>first.split(b).length?c:b},",");
+    var rows=[],row=[],cell="",q=false,i,c;
+    for(i=0;i<text.length;i++){
+      c=text.charAt(i);
+      if(q){
+        if(c==='"'){if(text.charAt(i+1)==='"'){cell+='"';i++}else q=false}
+        else cell+=(c==="\n"||c==="\r")?" ":c;
+      }else if(c==='"'&&cell===""){q=true}
+      else if(c===delim){row.push(cell);cell=""}
+      else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell=""}
+      else if(c!=="\r"){cell+=c}
+    }
+    if(cell!==""||row.length){row.push(cell);rows.push(row)}
+    return rows.filter(function(r){return r.join("").trim()!==""});
+  }
+  function contactLine(name,phone,ig,tt){
+    name=String(name).replace(/[\t\r\n]+/g," ").replace(/\s+/g," ").trim();
+    if(!name)return "";
+    var out=[name];
+    if(phone)out.push(phone);
+    if(ig)out.push("ig:"+ig);
+    if(tt)out.push("tt:"+tt);
+    return out.join("\t");
+  }
+  function contactsFromCsv(rows){
+    if(!rows.length)return [];
+    var head=rows[0].map(function(c){return c.trim()});
+    var kinds=head.map(function(c){return kindOf(c)});
+    if(kinds.indexOf("name")<0&&!head.some(function(c){return /^(name|nama|display name|full name|nama lengkap)$/i.test(c)})){
+      return rows.map(function(r){return r.map(function(c){return c.trim()}).join("\t")}).filter(Boolean);
+    }
+    var full=-1,parts=[],phones=[],ig=-1,tt=-1;
+    head.forEach(function(c,i){
+      var l=c.toLowerCase();
+      if(/^(name|nama|display name|full name|nama lengkap|nama tamu)$/.test(l)){if(full<0)full=i;return}
+      if(/yomi|phonetic|nick|prefix|suffix/.test(l))return;
+      if(/(first|middle|last|given|additional|family|depan|tengah|belakang)/.test(l)&&kindOf(c)==="name"){parts.push(i);return}
+      if(kinds[i]==="phone")phones.push(i);
+      else if(kinds[i]==="ig"&&ig<0)ig=i;
+      else if(kinds[i]==="tt"&&tt<0)tt=i;
+    });
+    var labels=phones.map(function(i){
+      var target=head[i].toLowerCase().replace(/value|nilai/,"label");
+      var alt=head[i].toLowerCase().replace(/value|nilai/,"type");
+      var at=-1;
+      head.forEach(function(h,k){var l=h.toLowerCase();if(at<0&&(l===target||l===alt))at=k});
+      return at;
+    });
+    var MOB=/mobile|cell|seluler|\bhp\b|whatsapp|\bwa\b|\bwork\b.*\bmobile\b/i;
+    var out=[];
+    rows.slice(1).forEach(function(r){
+      var name=full>=0&&(r[full]||"").trim()?r[full]:parts.map(function(i){return r[i]||""}).join(" ");
+      var cands=[];
+      phones.forEach(function(i,k){
+        var v=firstPhone((r[i]||"").trim());
+        if(!v)return;
+        var mob=MOB.test(head[i])||(labels[k]>=0&&MOB.test(r[labels[k]]||""));
+        cands.push({v:v,rank:mob?0:(v.indexOf("628")===0?1:2),k:k});
+      });
+      cands.sort(function(x,y){return x.rank-y.rank||x.k-y.k});
+      var phone=cands.length?cands[0].v:"";
+      var line=contactLine(name,phone,ig>=0?cleanHandle(r[ig]||""):"",tt>=0?cleanHandle(r[tt]||""):"");
+      if(line)out.push(line);
+    });
+    return out;
+  }
+  function qpDecode(v){
+    try{return decodeURIComponent(v.replace(/=([0-9A-Fa-f]{2})/g,"%$1"))}catch(e){return v}
+  }
+  function contactsFromVcf(text){
+    var raw=text.replace(/^\ufeff/,"").split(/\r?\n/),lines=[],i;
+    for(i=0;i<raw.length;i++){
+      var prev=lines.length?lines[lines.length-1]:"";
+      if(prev&&/QUOTED-PRINTABLE/i.test(prev)&&/=$/.test(prev)){lines[lines.length-1]=prev.slice(0,-1)+raw[i];continue}
+      if(/^[ \t]/.test(raw[i])&&lines.length){lines[lines.length-1]+=raw[i].slice(1);continue}
+      lines.push(raw[i]);
+    }
+    var out=[],card=null;
+    lines.forEach(function(l){
+      if(/^BEGIN:VCARD/i.test(l)){card={fn:"",n:"",tels:[]};return}
+      if(/^END:VCARD/i.test(l)){
+        if(card){
+          var tels=card.tels.sort(function(a,b){return (b.cell?1:0)-(a.cell?1:0)}),phone="",k;
+          for(k=0;k<tels.length&&!phone;k++)phone=firstPhone(tels[k].v);
+          var line=contactLine(card.fn||card.n,phone,"","");
+          if(line)out.push(line);
+        }
+        card=null;return;
+      }
+      if(!card)return;
+      var idx=l.indexOf(":");if(idx<0)return;
+      var headp=l.slice(0,idx),val=l.slice(idx+1);
+      var prop=headp.split(";")[0].replace(/^.*\./,"").toUpperCase();
+      if(/QUOTED-PRINTABLE/i.test(headp))val=qpDecode(val);
+      val=val.replace(/\\n/gi," ").replace(/\\([,;\\])/g,"$1");
+      if(prop==="FN")card.fn=val.trim();
+      else if(prop==="N"){
+        var np=val.split(";");
+        card.n=[np[1]||"",np[2]||"",np[0]||""].join(" ").trim();
+      }else if(prop==="TEL"){
+        card.tels.push({v:val.replace(/^tel:/i,"").trim(),cell:/CELL|MOBILE/i.test(headp)});
+      }
+    });
+    return out;
+  }
+  function importContacts(text){
+    var lines=/BEGIN:VCARD/i.test(text)?contactsFromVcf(text):contactsFromCsv(csvRows(text));
+    if(!lines.length){toast("Tidak ada kontak yang terbaca. Pakai file export kontak (CSV atau VCF).");return}
+    var keep=S.list;S.list=lines.join("\n");
+    var gs=parse(),withPhone=gs.filter(function(g){return g.phone}).length;
+    S.list=keep;
+    var ta=$("list"),cur=ta.value.replace(/\s+$/,"");
+    ta.value=(cur?cur+"\n":"")+lines.join("\n");
+    S.list=ta.value;save();render();
+    toast(gs.length+" kontak masuk, "+withPhone+" punya nomor"+(gs.length-withPhone?", "+(gs.length-withPhone)+" tanpa nomor":""));
+  }
   function tsvLines(t){
     var rows=[],row=[],cell="",q=false,i,c;
     for(i=0;i<t.length;i++){
@@ -471,6 +592,16 @@ details .btn{margin-top:10px}
     download("kontak-extension-whatsapp.csv",rows);
     var skip=guests.length-withPhone.length;
     toast(withPhone.length+" tamu masuk CSV"+(skip?", "+skip+" dilewati karena tanpa nomor":""));
+  });
+  $("upload").addEventListener("click",function(){$("file").click()});
+  $("file").addEventListener("change",function(){
+    var f=this.files&&this.files[0],inp=this;
+    if(!f)return;
+    if(f.size>8*1024*1024){toast("File terlalu besar (maksimal 8 MB)");inp.value="";return}
+    var fr=new FileReader();
+    fr.onload=function(){importContacts(String(fr.result||""));inp.value=""};
+    fr.onerror=function(){toast("File tidak bisa dibaca");inp.value=""};
+    fr.readAsText(f,"utf-8");
   });
   $("clear").addEventListener("click",function(){
     var b=this;
