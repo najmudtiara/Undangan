@@ -119,7 +119,8 @@ details .btn{margin-top:10px}
     <div class="g">
       <button class="btn sm" id="sample" type="button">Isi contoh</button>
       <button class="btn sm" id="copyAll" type="button">Salin semua link</button>
-      <button class="btn sm" id="csv" type="button">Unduh CSV</button>
+      <button class="btn sm" id="csvExt" type="button">CSV untuk extension</button>
+      <button class="btn sm" id="csv" type="button">Unduh rekap CSV</button>
       <button class="btn sm" id="clear" type="button">Hapus daftar</button>
     </div>
   </div>
@@ -292,8 +293,8 @@ details .btn{margin-top:10px}
     }).filter(function(l){return l.replace(/\t/g,"").trim()!==""});
   }
 
-  function message(g){
-    return S.tpls[S.plat].replace(/\{nama\}/g,function(){return g.name}).replace(/\{link\}/g,function(){return g.link});
+  function message(g,p){
+    return S.tpls[p||S.plat].replace(/\{nama\}/g,function(){return g.name}).replace(/\{link\}/g,function(){return g.link});
   }
   function sendUrl(g){
     if(S.plat==="wa")return "https://wa.me/"+(g.phone||"")+"?text="+encodeURIComponent(message(g));
@@ -416,10 +417,25 @@ details .btn{margin-top:10px}
     var rows=["nama,telepon,instagram,tiktok,link,terkirim_wa,terkirim_ig,terkirim_tiktok"].concat(guests.map(function(g){
       return [q(g.name),q(g.phone),q(g.ig),q(g.tt),q(g.link),q(yn(g.link)),q(yn("ig|"+g.link)),q(yn("tt|"+g.link))].join(",");
     }));
+    download("daftar-tamu-undangan.csv",rows);
+  });
+  function download(name,rows){
     var a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"}));
-    a.download="daftar-tamu-undangan.csv";document.body.appendChild(a);a.click();
+    a.download=name;document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a)},500);
+  }
+  $("csvExt").addEventListener("click",function(){
+    var withPhone=guests.filter(function(g){return g.phone});
+    if(!withPhone.length){toast(guests.length?"Belum ada tamu yang punya nomor":"Daftar tamu masih kosong");return}
+    var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
+    var safe=function(v){return /^[=+\-@]/.test(v)?"'"+v:v};
+    var rows=["nomor,pesan,nama"].concat(withPhone.map(function(g){
+      return [q(g.phone),q(message(g,"wa")),q(safe(g.name))].join(",");
+    }));
+    download("kontak-extension-whatsapp.csv",rows);
+    var skip=guests.length-withPhone.length;
+    toast(withPhone.length+" tamu masuk CSV"+(skip?", "+skip+" dilewati karena tanpa nomor":""));
   });
   $("clear").addEventListener("click",function(){
     var b=this;
