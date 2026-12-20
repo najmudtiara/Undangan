@@ -584,13 +584,19 @@ tick();setInterval(tick,1000);
     }
     function startPoll(){if(poll)return;read();poll=setInterval(read,10000)}
     function stopPoll(){clearInterval(poll);poll=null}
+    function inc(n){
+      return fetch(base+"/views.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({".sv":{increment:n}})})
+        .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()});
+    }
     function count(){
       if(counted)return;counted=true;
       if(location.hostname!==HOST)return;
-      fetch(base+"/views.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({".sv":{increment:STEP}})})
-        .then(function(r){if(!r.ok)throw 0;return r.json()})
-        .then(function(v){paint(v)})
-        .catch(function(){});
+      /* coba +STEP sekali jalan; kalau aturan database hanya mengizinkan +1, kirim STEP kali +1 */
+      inc(STEP).then(paint).catch(function(){
+        var p=Promise.resolve(),i;
+        for(i=0;i<STEP;i++)p=p.then(function(){return inc(1)}).then(paint);
+        return p;
+      }).catch(function(e){try{console.warn("Penghitung gagal:",e)}catch(_){}});
     }
     if(openBtn)openBtn.addEventListener("click",count);
     if(end&&window.IntersectionObserver){
