@@ -105,7 +105,7 @@ details .btn{margin-top:10px}
   <p class="cap">Begini nama tamu tampil di cover undangan. Ketuk nama di daftar untuk melihatnya.</p>
 
   <h3>Daftar tamu</h3>
-  <p class="hint">Satu tamu per baris. Bisa langsung tempel dari Google Sheets atau Excel: kolom Nama, Nomor, lalu Instagram dan TikTok (opsional). Boleh juga diketik, contoh: Budi Santoso, 0812 3456 7890, @budi</p>
+  <p class="hint">Satu tamu per baris. Bisa langsung tempel dari Google Sheets atau Excel: kolom nama (nama depan dan belakang boleh terpisah) dan kolom nomor, urutan bebas. Baris judul kolom ikut ditempel juga boleh. Akun Instagram atau TikTok tulis pakai @, atau beri judul kolom Instagram dan TikTok. Boleh juga diketik, contoh: Budi Santoso, 0812 3456 7890, @budi</p>
   <textarea id="list" spellcheck="false" autocapitalize="words" placeholder="Budi Santoso&#10;Bapak Hasan dan Ibu Siti, 0812 3456 7890, @hasan"></textarea>
 
   <div class="tabs" role="group" aria-label="Kirim lewat">
@@ -229,20 +229,49 @@ details .btn{margin-top:10px}
   function shown(name){
     return name.replace(/[-_\s]+/g," ").trim().replace(/\b\w/g,function(c){return c.toUpperCase()});
   }
-  function parseLine(line){
-    var o={phone:"",ig:"",tt:"",bare:"",bares:[]},name="";
+  function sciNum(c){return /^\d+([.,]\d+)?e\+?\d+$/i.test(c.replace(/\s/g,""))}
+  function firstPhone(c){
+    var parts=c.split(/\s*(?::::|\/|;|,)\s*/),i;
+    for(i=0;i<parts.length;i++){
+      var x=parts[i].trim();
+      if(isPhone(x))return normPhone(x);
+    }
+    return "";
+  }
+  function kindOf(c){
+    c=c.toLowerCase().trim();
+    if(/label|type|jenis|prefix|suffix|phonetic|nick|title|file as|organi[sz]ation|company|perusahaan|e-?mail/.test(c))return "";
+    if(/instagram|^ig$/.test(c))return "ig";
+    if(/tiktok|^tt$/.test(c))return "tt";
+    if(/phone|telepon|telp|\bhp\b|nomor|number|whatsapp|\bwa\b|\bno\.?$/.test(c))return "phone";
+    if(/(^|\s)(nama|name|tamu)(\s|$)|first|last|middle|given|family|depan|belakang/.test(c))return "name";
+    return "";
+  }
+  function headerMap(line){
+    var kinds=line.split("\t").map(function(c){c=unq(c);return isPhone(c)?"":kindOf(c)});
+    if(kinds.indexOf("name")<0||kinds.indexOf("phone")<0)return null;
+    return kinds;
+  }
+  function parseLine(line,hdr){
+    var o={phone:"",ig:"",tt:"",bare:"",bares:[],bad:false},name="";
     if(line.indexOf("\t")>=0){
-      var plain=[];
-      line.split("\t").forEach(function(c){
+      var parts=[];
+      line.split("\t").forEach(function(c,i){
         c=unq(c);if(!c)return;
-        if(isPhone(c)){if(!o.phone)o.phone=normPhone(c);return}
-        var r=take(c,o);if(r)plain.push(r);
+        var k=hdr?hdr[i]:"";
+        if(hdr&&!k)return;
+        var p=(k==="phone"||!hdr)?firstPhone(c):"";
+        if(p){if(!o.phone)o.phone=p;return}
+        if(k==="phone"){if(sciNum(c))o.bad=true;return}
+        if(sciNum(c)){o.bad=true;return}
+        if(k==="ig"||k==="tt"){
+          var hd=cleanHandle(c.replace(/^(?:ig|instagram|tt|tiktok)\s*[:=]\s*/i,"").replace(/^https?:\/\/(?:www\.)?(?:instagram|tiktok)\.com\/@?([A-Za-z0-9._]+).*$/i,"$1"));
+          if(hd&&!o[k])o[k]=hd;
+          return;
+        }
+        var r=take(c,o);if(r)parts.push(r);
       });
-      name=plain[0]||"";
-      if(!o.bares.length){
-        if(!o.ig&&plain[1])o.ig=cleanHandle(plain[1]);
-        if(!o.tt&&plain[2])o.tt=cleanHandle(plain[2]);
-      }
+      name=parts.join(" ");
     }else{
       var r=take(unq(line),o).replace(/[\s,|;]+$/,"");
       var m=r.match(/[\s,|;]+(\+?\(?\d[\d\s().-]{6,}\d)\s*$/);
@@ -260,13 +289,18 @@ details .btn{margin-top:10px}
       o.bare=o.bares[0];
     }
     name=name.replace(/\s+/g," ").trim().slice(0,60);
-    return {name:name,phone:o.phone,ig:o.ig||o.bare,tt:o.tt||o.bare};
+    return {name:name,phone:o.phone,bad:o.bad,ig:o.ig||o.bare,tt:o.tt||o.bare};
   }
   function parse(){
-    var seen={},out=[];
+    var seen={},out=[],hdr=null;
     S.list.split(/\r?\n/).forEach(function(line){
-      line=line.trim();if(!line)return;
-      var g=parseLine(line);
+      line=line.replace(/^ +| +$/g,"");
+      if(line.replace(/\t/g,"").trim()==="")return;
+      if(line.indexOf("\t")>=0){
+        var h=headerMap(line);
+        if(h){hdr=h;return}
+      }else hdr=null;
+      var g=parseLine(line,hdr);
       if(!g.name)return;
       if(/^(nama|name|nama tamu|tamu)$/i.test(g.name)&&!g.phone)return;
       var k=g.name.toLowerCase();g.dup=!!seen[k];seen[k]=1;
@@ -351,7 +385,7 @@ details .btn{margin-top:10px}
       who.appendChild(nm);
       var ct=contact(g);
       if(ct)who.appendChild(el("span","ph",ct));
-      else who.appendChild(el("span","miss",S.plat==="wa"?"tanpa nomor":"tanpa akun"));
+      else who.appendChild(el("span","miss",S.plat==="wa"?(g.bad?"nomor rusak, cek lagi":"tanpa nomor"):"tanpa akun"));
       if(g.dup)who.appendChild(el("span","dup","nama dobel"));
       li.appendChild(who);
       li.appendChild(el("div","lk",g.link));
@@ -386,12 +420,13 @@ details .btn{margin-top:10px}
     var t=(e.clipboardData||window.clipboardData).getData("text");
     if(!t||t.indexOf("\t")<0)return;
     e.preventDefault();
-    var lines=tsvLines(t),add=lines.join("\n"),ta=this;
+    var lines=tsvLines(t),add=lines.join("\n"),ta=this,keep=S.list;S.list=add;var got=parse().length;S.list=keep;
     var pre=ta.value.slice(0,ta.selectionStart);
     if(pre&&!/\n$/.test(pre))add="\n"+add;
     ta.setRangeText(add,ta.selectionStart,ta.selectionEnd,"end");
     ta.dispatchEvent(new Event("input"));
-    toast(lines.length+" baris ditempel");
+    var n=lines.filter(function(l){return !headerMap(l)}).length;
+    toast(got+" tamu terbaca dari "+n+" baris"+(got<n?", "+(n-got)+" dilewati (tanpa nama)":""));
   });
   Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){
     b.addEventListener("click",function(){
