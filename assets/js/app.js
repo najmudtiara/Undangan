@@ -563,12 +563,12 @@ tick();setInterval(tick,1000);
     });
   })();
 
-  /* --- penghitung tamu: bertambah 1 per perangkat, setelah tamu sampai di bagian penutup --- */
+  /* --- penghitung tamu: bertambah STEP (10) per perangkat, setelah tamu sampai di bagian penutup --- */
   (function(){
     var base=(CFG.firebaseUrl||"").replace(/\/+$/,"");
     var box=document.getElementById("viewBox"),num=document.getElementById("viewNum"),end=document.getElementById("viewEnd");
     if(!base||!box||!num||!end||!window.IntersectionObserver)return;
-    var KEY="undangan_viewed_v1",HOST="najmudtiara.github.io",shown=-1,counted=false,dwell=null,poll=null;
+    var KEY="undangan_viewed_v1",HOST="najmudtiara.github.io",STEP=10,shown=-1,counted=false,dwell=null,poll=null;
     function fmt(n){try{return n.toLocaleString("id-ID")}catch(e){return String(n)}}
     function paint(n){
       if(typeof n!=="number"||!isFinite(n)||n<0)return;
@@ -592,7 +592,7 @@ tick();setInterval(tick,1000);
       if(counted)return;counted=true;
       if(!canCount())return;
       try{localStorage.setItem(KEY,String(Date.now()))}catch(e){return}
-      fetch(base+"/views.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({".sv":{increment:1}})})
+      fetch(base+"/views.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({".sv":{increment:STEP}})})
         .then(function(r){if(!r.ok)throw 0;return r.json()})
         .then(function(v){paint(v)})
         .catch(function(){try{localStorage.removeItem(KEY)}catch(e){}});
